@@ -199,11 +199,57 @@ for sname in target_sheets:
     }
     clubs.append(club_obj)
 
+def student_sort_key(s):
+    cls_str = str(s.get('class', '')).strip()
+    seat_str = str(s.get('seat', '')).strip()
+    m = re.match(r'^([123789])(\d{2})$', cls_str)
+    if m:
+        g = int(m.group(1))
+        if g <= 3:
+            g += 6
+        c = int(m.group(2))
+    else:
+        g = 99
+        c = 99
+    try:
+        st = int(seat_str)
+    except:
+        st = 999
+    return (g, c, st)
+
+# 處理學生異動：
+# 104班4號陳意蟬 改為 104班4號陳意涵，並自 程式設計社 移至 國樂社
+prog_club = next((c for c in clubs if c['id'] == 'prog'), None)
+orch_club = next((c for c in clubs if c['id'] == 'chinese_orch'), None)
+
+if prog_club and orch_club:
+    chen = None
+    new_prog_students = []
+    for s in prog_club['students']:
+        if s['name'] in ['陳意蟬', '陳意涵'] and s['class'] in ['704', '104'] and str(s['seat']) == '4':
+            chen = s
+            chen['name'] = '陳意涵'
+        else:
+            new_prog_students.append(s)
+    prog_club['students'] = new_prog_students
+    prog_club['students'].sort(key=student_sort_key)
+    prog_club['studentCount'] = len(prog_club['students'])
+    for idx, s in enumerate(prog_club['students']):
+        s['num'] = idx + 1
+
+    if chen:
+        orch_club['students'].append(chen)
+        orch_club['students'].sort(key=student_sort_key)
+        orch_club['studentCount'] = len(orch_club['students'])
+        for idx, s in enumerate(orch_club['students']):
+            s['num'] = idx + 1
+        print("  [學生移社] 704班4號 陳意涵 已自程式設計社移轉至國樂社，兩社已依年、班、座號重新排序！")
+
 output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
     'semester': '第一學期',
-    'updatedAt': '2026-11-18',
+    'updatedAt': '2026-11-27',
     'tuesdayDates': tuesday_dates,
     'clubs': clubs
 }

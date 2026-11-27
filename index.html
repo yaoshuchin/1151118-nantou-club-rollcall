@@ -185,6 +185,43 @@
 
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1">
+
+      <!-- ====================================================
+           主功能模式切換分頁 (Main Mode Tabs)
+           ==================================================== -->
+      <nav class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm" aria-label="系統主功能分頁">
+        <div class="flex items-center gap-2">
+          <button 
+            type="button" 
+            id="mode-tab-rollcall" 
+            onclick="switchViewMode('rollcall')" 
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all shadow-sm bg-blue-600 text-white cursor-pointer"
+          >
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>各社團點名管理</span>
+          </button>
+          
+          <button 
+            type="button" 
+            id="mode-tab-directory" 
+            onclick="switchViewMode('directory')" 
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 hover:text-indigo-600 cursor-pointer"
+          >
+            <i class="fa-solid fa-address-book text-indigo-600"></i>
+            <span>全校社員所屬社團查詢</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-bold ml-0.5">全校 258 人</span>
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-400 flex items-center gap-2 pr-2">
+          <span class="hidden md:inline"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>支援查詢任一學生所在社團與點名狀況</span>
+        </div>
+      </nav>
+
+      <!-- ====================================================
+           【分頁一】各社團點名管理視圖 (Rollcall View)
+           ==================================================== -->
+      <div id="rollcall-view-section">
       
       <!-- ====================================================
            1. 全校跨社學生即時搜尋列 (Global Student Search Row)
@@ -818,6 +855,201 @@
           </button>
         </div>
       </section>
+      </div> <!-- End of #rollcall-view-section -->
+
+      <!-- ====================================================
+           【分頁二】全校社員所屬社團查詢專區 (Student Directory View)
+           ==================================================== -->
+      <div id="directory-view-section" class="hidden space-y-6 no-print">
+        
+        <!-- Header Banner Card -->
+        <div class="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center text-2xl text-yellow-300 shadow-inner shrink-0">
+                <i class="fa-solid fa-users-rectangle"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs bg-indigo-500/40 text-indigo-100 font-bold px-2.5 py-0.5 rounded-full border border-indigo-400/30">
+                    全校資料庫速查
+                  </span>
+                  <span class="text-xs bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-400/20">
+                    115學年度 第一學期
+                  </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight">全校社員所屬社團查詢中心</h1>
+                <p class="text-xs sm:text-sm text-indigo-200 mt-1">
+                  可快速查詢全校任何一位學生（依姓名、年班座號）所屬社團、指導教師、活動地點、費用與當日點名紀錄
+                </p>
+              </div>
+            </div>
+
+            <!-- Stats Counters -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="bg-white/10 backdrop-blur px-3.5 py-2 rounded-2xl border border-white/10 text-center">
+                <div class="text-[10px] text-indigo-200 uppercase font-semibold">全校社團</div>
+                <div class="text-lg font-black text-white">13 社</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur px-3.5 py-2 rounded-2xl border border-white/10 text-center">
+                <div class="text-[10px] text-indigo-200 uppercase font-semibold">全校學生</div>
+                <div class="text-lg font-black text-white">258 人</div>
+              </div>
+              <div class="bg-white/15 backdrop-blur px-3.5 py-2 rounded-2xl border border-yellow-400/40 text-center">
+                <div class="text-[10px] text-yellow-200 uppercase font-semibold">目前符合筆數</div>
+                <div class="text-lg font-black text-yellow-300" id="dir-matched-count">258 人</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter and Search Toolbar -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            
+            <!-- Search Input -->
+            <div class="md:col-span-5 relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input 
+                type="text" 
+                id="dir-search-input" 
+                placeholder="快速搜尋姓名或年班座號 (如 10404、70404、陳意涵、全薇甯)..." 
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-xs font-mono transition bg-slate-50 focus:bg-white"
+                autocomplete="off"
+              />
+              <button 
+                type="button" 
+                id="btn-dir-search-clear" 
+                onclick="clearDirectorySearch()"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 hidden"
+                title="清除關鍵字"
+              >
+                <i class="fa-solid fa-circle-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Grade Filter -->
+            <div class="md:col-span-2">
+              <select id="dir-grade-filter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50 text-slate-800 outline-none focus:border-indigo-600 cursor-pointer">
+                <option value="ALL">全部年級</option>
+                <option value="7">七年級 (國一)</option>
+                <option value="8">八年級 (國二)</option>
+              </select>
+            </div>
+
+            <!-- Club Filter -->
+            <div class="md:col-span-3">
+              <select id="dir-club-filter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50 text-slate-800 outline-none focus:border-indigo-600 cursor-pointer">
+                <option value="ALL">全部社團 (13 社)</option>
+                <!-- Dynamically populated in JS -->
+              </select>
+            </div>
+
+            <!-- Gender Filter -->
+            <div class="md:col-span-2">
+              <select id="dir-gender-filter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50 text-slate-800 outline-none focus:border-indigo-600 cursor-pointer">
+                <option value="ALL">全部性別</option>
+                <option value="男">男生</option>
+                <option value="女">女生</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Quick Actions & Result Status -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2 text-slate-500">
+              <span class="font-semibold text-slate-600">快捷試查：</span>
+              <span class="font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded cursor-pointer hover:bg-indigo-100 font-bold border border-indigo-200 transition" onclick="setDirectorySearch('陳意涵')">陳意涵 (國樂社)</span>
+              <span class="font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded cursor-pointer hover:bg-indigo-100 font-bold border border-indigo-200 transition" onclick="setDirectorySearch('10404')">10404 / 70404</span>
+              <span class="font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded cursor-pointer hover:bg-indigo-100 font-bold border border-indigo-200 transition" onclick="setDirectorySearch('全薇甯')">全薇甯 (拔河社)</span>
+              <span class="font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded cursor-pointer hover:bg-indigo-100 font-bold border border-indigo-200 transition" onclick="setDirectorySearch('陳揚宗')">陳揚宗 (資優)</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button 
+                type="button" 
+                id="btn-dir-reset-filters" 
+                onclick="resetDirectoryFilters()"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-rotate-left"></i> 重置篩選
+              </button>
+
+              <button 
+                type="button" 
+                id="btn-dir-export-excel" 
+                onclick="exportDirectoryExcel()"
+                class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <i class="fa-solid fa-file-excel"></i> 匯出查詢結果 Excel
+              </button>
+
+              <button 
+                type="button" 
+                id="btn-dir-print" 
+                onclick="printDirectoryList()"
+                class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <i class="fa-solid fa-print"></i> 列印查詢清冊
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Directory Table Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold select-none">
+                  <th class="px-3.5 py-3 text-center w-12">項次</th>
+                  <th class="px-3 py-3 w-28">班級座號</th>
+                  <th class="px-4 py-3 min-w-[120px]">學生姓名</th>
+                  <th class="px-3 py-3 text-center w-16">性別</th>
+                  <th class="px-4 py-3 min-w-[140px]">所屬社團</th>
+                  <th class="px-3 py-3 min-w-[100px]">指導教師</th>
+                  <th class="px-3 py-3 min-w-[100px]">活動地點</th>
+                  <th class="px-3 py-3 text-center w-20">社團費用</th>
+                  <th class="px-3 py-3 text-center min-w-[120px]">今日點名狀態</th>
+                  <th class="px-3 py-3 text-center w-28">操作</th>
+                </tr>
+              </thead>
+              <tbody id="dir-table-body" class="divide-y divide-slate-100">
+                <!-- Dynamically populated in JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty state -->
+          <div id="dir-empty-state" class="hidden p-12 text-center">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-user-slash"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-700 mb-1">查無符合條件的學生資料</h3>
+            <p class="text-xs text-slate-400 mb-4">請確認輸入的姓名是否有誤，或嘗試更換年班座號代碼 (如 10404 或 70404)</p>
+            <button 
+              type="button" 
+              onclick="resetDirectoryFilters()" 
+              class="px-4 py-2 bg-indigo-50 text-indigo-700 font-bold rounded-xl border border-indigo-200 hover:bg-indigo-100 transition text-xs cursor-pointer"
+            >
+              清除所有條件重新查詢
+            </button>
+          </div>
+
+          <!-- Directory Table Footer -->
+          <div class="p-3 bg-slate-50 border-t border-slate-100 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-slate-500"><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>提示：點擊任何學生的【前往本社點名】按鈕，系統將自動切換至點名分頁與該社團，並平滑滾動醒目定位該生。</span>
+            </div>
+            <div class="font-mono text-slate-600 font-semibold" id="dir-footer-summary">
+              顯示 258 筆 / 全校共 258 筆
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End of #directory-view-section -->
 
     </main>
 

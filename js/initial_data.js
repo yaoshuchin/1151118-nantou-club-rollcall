@@ -2,7 +2,7 @@ const INITIAL_CLUBS_DATA = {
   "school": "南投縣立南投國民中學",
   "academicYear": "115學年度",
   "semester": "第一學期",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-11-27",
   "tuesdayDates": [
     "2026-10-06",
     "2026-10-13",
@@ -36,7 +36,7 @@ const INITIAL_CLUBS_DATA = {
           "name": "張宇呈"
         }
       ],
-      "studentCount": 26,
+      "studentCount": 25,
       "students": [
         {
           "num": 1,
@@ -596,43 +596,6 @@ const INITIAL_CLUBS_DATA = {
         {
           "num": 16,
           "class": "704",
-          "seat": "4",
-          "name": "陳意蟬",
-          "gender": "女",
-          "role": "",
-          "isGifted": false,
-          "specialTag": "",
-          "attendance": {
-            "2026-10-06": {
-              "p7": "O",
-              "p8": "O",
-              "note": ""
-            },
-            "2026-10-13": {
-              "p7": "O",
-              "p8": "O",
-              "note": ""
-            },
-            "2026-10-20": {
-              "p7": "O",
-              "p8": "O",
-              "note": ""
-            },
-            "2026-10-27": {
-              "p7": "O",
-              "p8": "O",
-              "note": ""
-            },
-            "2026-11-03": {
-              "p7": "O",
-              "p8": "O",
-              "note": ""
-            }
-          }
-        },
-        {
-          "num": 17,
-          "class": "704",
           "seat": "15",
           "name": "林昀龍",
           "gender": "男",
@@ -668,7 +631,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 18,
+          "num": 17,
           "class": "704",
           "seat": "18",
           "name": "劉宇程",
@@ -705,7 +668,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 19,
+          "num": 18,
           "class": "704",
           "seat": "21",
           "name": "王聖元",
@@ -742,7 +705,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 20,
+          "num": 19,
           "class": "705",
           "seat": "7",
           "name": "温珮岑",
@@ -779,7 +742,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 21,
+          "num": 20,
           "class": "705",
           "seat": "8",
           "name": "詹雨璇",
@@ -816,7 +779,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 22,
+          "num": 21,
           "class": "705",
           "seat": "10",
           "name": "趙姵臻",
@@ -853,7 +816,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 23,
+          "num": 22,
           "class": "705",
           "seat": "12",
           "name": "鄭詩蓉",
@@ -890,7 +853,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 24,
+          "num": 23,
           "class": "705",
           "seat": "14",
           "name": "余承叡",
@@ -927,7 +890,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 25,
+          "num": 24,
           "class": "705",
           "seat": "17",
           "name": "林廷彥",
@@ -964,7 +927,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 26,
+          "num": 25,
           "class": "705",
           "seat": "20",
           "name": "唐魁酉",
@@ -9093,7 +9056,7 @@ const INITIAL_CLUBS_DATA = {
           "name": "邱晏姿"
         }
       ],
-      "studentCount": 13,
+      "studentCount": 14,
       "students": [
         {
           "num": 1,
@@ -9357,6 +9320,43 @@ const INITIAL_CLUBS_DATA = {
         {
           "num": 8,
           "class": "704",
+          "seat": "4",
+          "name": "陳意涵",
+          "gender": "女",
+          "role": "",
+          "isGifted": false,
+          "specialTag": "",
+          "attendance": {
+            "2026-10-06": {
+              "p7": "O",
+              "p8": "O",
+              "note": ""
+            },
+            "2026-10-13": {
+              "p7": "O",
+              "p8": "O",
+              "note": ""
+            },
+            "2026-10-20": {
+              "p7": "O",
+              "p8": "O",
+              "note": ""
+            },
+            "2026-10-27": {
+              "p7": "O",
+              "p8": "O",
+              "note": ""
+            },
+            "2026-11-03": {
+              "p7": "O",
+              "p8": "O",
+              "note": ""
+            }
+          }
+        },
+        {
+          "num": 9,
+          "class": "704",
           "seat": "11",
           "name": "盧予婷",
           "gender": "女",
@@ -9392,7 +9392,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 9,
+          "num": 10,
           "class": "705",
           "seat": "2",
           "name": "李雯軒",
@@ -9429,7 +9429,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 10,
+          "num": 11,
           "class": "705",
           "seat": "9",
           "name": "廖梓甯",
@@ -9466,7 +9466,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 11,
+          "num": 12,
           "class": "804",
           "seat": "2",
           "name": "余宥婷",
@@ -9503,7 +9503,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 12,
+          "num": 13,
           "class": "805",
           "seat": "5",
           "name": "邱晏姿",
@@ -9540,7 +9540,7 @@ const INITIAL_CLUBS_DATA = {
           }
         },
         {
-          "num": 13,
+          "num": 14,
           "class": "805",
           "seat": "16",
           "name": "賴依伶",

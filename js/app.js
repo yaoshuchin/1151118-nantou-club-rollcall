@@ -12,8 +12,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v3 確保轉學生 (702班4號 張芸瑄) 資料完整清除，並保留其他社團最新點名紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v3';
+// 更新至 v4 確保轉社更正 (104班4號 陳意涵 移轉至國樂社、程式設計社重新遞增排序，新增全校社團查詢分頁)
+const STORAGE_KEY = 'nantou_clubs_database_115_v4';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -33,6 +33,13 @@ let searchQuery = '';
 let filterStatus = 'ALL'; // ALL, PRESENT, ABSENT, EXEMPT
 let currentAbsenteeTab = 'weekly'; // weekly 或 semester
 
+// 全校社員所屬社團查詢狀態
+let currentViewMode = 'rollcall'; // 'rollcall' 或 'directory'
+let dirSearchQuery = '';
+let dirGradeFilter = 'ALL';
+let dirClubFilter = 'ALL';
+let dirGenderFilter = 'ALL';
+
 // ==========================================
 // 2. 初始化與密碼管制 (門禁)
 // ==========================================
@@ -40,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAuth();
   loadData();
   setupEventListeners();
+  initDirectoryView();
   renderApp();
 });
 
@@ -112,19 +120,21 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v3, v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v2');
+      saved = localStorage.getItem('nantou_clubs_database_115_v3') || localStorage.getItem('nantou_clubs_database_115_v2');
     }
 
     if (saved) {
       appData = JSON.parse(saved);
       removeTransferredStudents();
+      applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
       saveData();
     } else if (typeof INITIAL_CLUBS_DATA !== 'undefined') {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
       removeTransferredStudents();
+      applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
       saveData();
     } else {
@@ -135,6 +145,7 @@ function loadData() {
     if (typeof INITIAL_CLUBS_DATA !== 'undefined') {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
       removeTransferredStudents();
+      applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
     }
   }
@@ -172,6 +183,98 @@ function removeTransferredStudents() {
   });
 
   return modified;
+}
+
+/**
+ * 處理學生社團轉社與姓名更正：
+ * 1. 程式設計社 104班4號 陳意蟬 更正為 陳意涵
+ * 2. 陳意涵 從 程式設計社 轉移至 國樂社
+ * 3. 程式設計社 與 國樂社 依 (年級、班級、座號) 重新遞增排序並重新賦予序號 num 1..N
+ */
+function applyClubTransferAndCorrections() {
+  if (!appData || !appData.clubs) return;
+
+  const progClub = appData.clubs.find(c => c.id === 'prog');
+  const orchClub = appData.clubs.find(c => c.id === 'chinese_orch');
+
+  // 1. 全域檢查更正姓名：陳意蟬 -> 陳意涵
+  appData.clubs.forEach(club => {
+    club.students.forEach(s => {
+      if (s.name === '陳意蟬') {
+        s.name = '陳意涵';
+      }
+    });
+  });
+
+  // 2. 轉移 陳意涵 至 國樂社
+  let targetStudent = null;
+
+  if (progClub) {
+    const idx = progClub.students.findIndex(s => 
+      (s.name === '陳意涵' || s.name === '陳意蟬') && 
+      (s.class === '704' || s.class === '104') && 
+      String(s.seat) === '4'
+    );
+    if (idx !== -1) {
+      targetStudent = progClub.students.splice(idx, 1)[0];
+      targetStudent.name = '陳意涵';
+    }
+  }
+
+  if (orchClub) {
+    const exists = orchClub.students.some(s => 
+      (s.name === '陳意涵' || s.name === '陳意蟬') && 
+      (s.class === '704' || s.class === '104') && 
+      String(s.seat) === '4'
+    );
+    if (!exists) {
+      if (targetStudent) {
+        orchClub.students.push(targetStudent);
+      } else {
+        orchClub.students.push({
+          num: 0,
+          class: '704',
+          seat: '4',
+          name: '陳意涵',
+          gender: '女',
+          role: '',
+          isGifted: false,
+          attendance: {}
+        });
+      }
+    }
+  }
+
+  // 排序函式：依照 (年級、班級、座號) 嚴格遞增排序
+  const sortStudentFn = (a, b) => {
+    const parseKey = (s) => {
+      let cls = parseInt(s.class, 10) || 0;
+      let grade = 7;
+      let classNum = 1;
+      if (cls >= 700) {
+        grade = Math.floor(cls / 100);
+        classNum = cls % 100;
+      } else if (cls >= 100) {
+        grade = Math.floor(cls / 100) + 6;
+        classNum = cls % 100;
+      }
+      let seat = parseInt(s.seat, 10) || 0;
+      return grade * 10000 + classNum * 100 + seat;
+    };
+    return parseKey(a) - parseKey(b);
+  };
+
+  if (progClub) {
+    progClub.students.sort(sortStudentFn);
+    progClub.students.forEach((s, i) => { s.num = i + 1; });
+    progClub.studentCount = progClub.students.length;
+  }
+
+  if (orchClub) {
+    orchClub.students.sort(sortStudentFn);
+    orchClub.students.forEach((s, i) => { s.num = i + 1; });
+    orchClub.studentCount = orchClub.students.length;
+  }
 }
 
 /**
@@ -445,14 +548,17 @@ function renderApp() {
   renderClubHeader();
   renderStudentList();
   renderStatsDashboard();
+  if (currentViewMode === 'directory') {
+    renderStudentDirectory();
+  }
 }
 
 function renderClubTabs() {
   const container = document.getElementById('club-tabs-container');
   if (!container || !appData.clubs) return;
 
-  container.innerHTML = appData.clubs.map(club => {
-    const isActive = club.id === currentClubId;
+  const clubButtonsHtml = appData.clubs.map(club => {
+    const isActive = (currentViewMode === 'rollcall' && club.id === currentClubId);
     const activeClasses = isActive
       ? 'bg-blue-600 text-white shadow-md ring-2 ring-blue-400 font-semibold border-blue-600'
       : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200 hover:border-slate-300';
@@ -462,8 +568,9 @@ function renderClubTabs() {
 
     return `
       <button 
-        onclick="switchClub('${club.id}')"
-        class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm transition-all duration-150 shrink-0 ${activeClasses}"
+        type="button"
+        onclick="if(currentViewMode!=='rollcall') switchViewMode('rollcall'); switchClub('${club.id}')"
+        class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm transition-all duration-150 shrink-0 cursor-pointer ${activeClasses}"
       >
         <span class="w-2 h-2 rounded-full ${isActive ? 'bg-white' : 'bg-blue-500'}"></span>
         <span class="truncate">${club.name}</span>
@@ -474,6 +581,21 @@ function renderClubTabs() {
       </button>
     `;
   }).join('');
+
+  const directoryShortcutBtn = `
+    <button 
+      type="button"
+      onclick="switchViewMode('directory')"
+      class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-bold transition-all shrink-0 cursor-pointer shadow-xs ml-1"
+      title="前往全校社員所屬社團查詢分頁"
+    >
+      <i class="fa-solid fa-address-book text-indigo-600"></i>
+      <span>全校社員查詢</span>
+      <span class="text-xs px-1.5 py-0.5 rounded-full bg-indigo-200 text-indigo-900 font-bold">258人</span>
+    </button>
+  `;
+
+  container.innerHTML = clubButtonsHtml + directoryShortcutBtn;
 }
 
 function switchClub(clubId) {
@@ -2523,6 +2645,479 @@ function printCurrentAbsenteeList() {
         `;
       }).join('');
     }
+  }
+
+  window.print();
+}
+
+// ==========================================
+// 18. 全校社員所屬社團查詢分頁 (Student Club Directory)
+// ==========================================
+function switchViewMode(mode) {
+  currentViewMode = mode;
+  const rollcallSection = document.getElementById('rollcall-view-section');
+  const directorySection = document.getElementById('directory-view-section');
+  const tabRollcall = document.getElementById('mode-tab-rollcall');
+  const tabDirectory = document.getElementById('mode-tab-directory');
+
+  if (mode === 'directory') {
+    if (rollcallSection) rollcallSection.classList.add('hidden');
+    if (directorySection) directorySection.classList.remove('hidden');
+
+    if (tabRollcall) {
+      tabRollcall.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 hover:text-blue-600 cursor-pointer';
+    }
+    if (tabDirectory) {
+      tabDirectory.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all shadow-sm bg-indigo-600 text-white cursor-pointer';
+    }
+    renderStudentDirectory();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    if (rollcallSection) rollcallSection.classList.remove('hidden');
+    if (directorySection) directorySection.classList.add('hidden');
+
+    if (tabRollcall) {
+      tabRollcall.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all shadow-sm bg-blue-600 text-white cursor-pointer';
+    }
+    if (tabDirectory) {
+      tabDirectory.className = 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 hover:text-indigo-600 cursor-pointer';
+    }
+    renderClubTabs();
+  }
+}
+
+function initDirectoryView() {
+  const clubFilter = document.getElementById('dir-club-filter');
+  if (clubFilter && appData && appData.clubs) {
+    clubFilter.innerHTML = '<option value="ALL">全部社團 (13 社)</option>' +
+      appData.clubs.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${c.studentCount}人)</option>`).join('');
+  }
+
+  const searchInput = document.getElementById('dir-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      dirSearchQuery = e.target.value.trim();
+      const clearBtn = document.getElementById('btn-dir-search-clear');
+      if (clearBtn) {
+        if (dirSearchQuery) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+      renderStudentDirectory();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        renderStudentDirectory();
+      }
+    });
+  }
+
+  const gradeFilter = document.getElementById('dir-grade-filter');
+  if (gradeFilter) {
+    gradeFilter.addEventListener('change', (e) => {
+      dirGradeFilter = e.target.value;
+      renderStudentDirectory();
+    });
+  }
+
+  if (clubFilter) {
+    clubFilter.addEventListener('change', (e) => {
+      dirClubFilter = e.target.value;
+      renderStudentDirectory();
+    });
+  }
+
+  const genderFilter = document.getElementById('dir-gender-filter');
+  if (genderFilter) {
+    genderFilter.addEventListener('change', (e) => {
+      dirGenderFilter = e.target.value;
+      renderStudentDirectory();
+    });
+  }
+}
+
+function renderStudentDirectory() {
+  if (!appData || !appData.clubs) return;
+
+  const tableBody = document.getElementById('dir-table-body');
+  const emptyState = document.getElementById('dir-empty-state');
+  const matchedCountEl = document.getElementById('dir-matched-count');
+  const footerSummaryEl = document.getElementById('dir-footer-summary');
+  if (!tableBody) return;
+
+  // 匯集全校所有社團學生
+  let allEntries = [];
+  appData.clubs.forEach(club => {
+    club.students.forEach(student => {
+      allEntries.push({ student, club });
+    });
+  });
+
+  const totalAllStudents = allEntries.length;
+
+  // 依條件篩選
+  let filtered = allEntries.filter(item => {
+    const s = item.student;
+    const c = item.club;
+
+    // 1. 社團篩選
+    if (dirClubFilter !== 'ALL' && c.id !== dirClubFilter) {
+      return false;
+    }
+
+    // 2. 年級篩選
+    let clsNum = parseInt(s.class, 10) || 0;
+    let grade = 7;
+    if (clsNum >= 800 || (clsNum >= 200 && clsNum < 300)) grade = 8;
+    else if (clsNum >= 900 || (clsNum >= 300 && clsNum < 400)) grade = 9;
+    else grade = 7;
+
+    if (dirGradeFilter !== 'ALL' && String(grade) !== String(dirGradeFilter)) {
+      return false;
+    }
+
+    // 3. 性別篩選
+    if (dirGenderFilter !== 'ALL' && s.gender !== dirGenderFilter) {
+      return false;
+    }
+
+    // 4. 關鍵字搜尋 (支援姓名、年班座號代碼)
+    if (dirSearchQuery) {
+      const q = dirSearchQuery.toLowerCase().replace(/[\s\-_]/g, '');
+      const name = (s.name || '').toLowerCase();
+      const cls = String(s.class);
+      const seat = String(s.seat);
+      const seat2 = seat.padStart(2, '0');
+
+      let codes = [
+        cls + seat2,                       // 70404, 80123
+        cls + seat,                        // 7044
+        name
+      ];
+      if (cls.startsWith('7')) {
+        codes.push('1' + cls.slice(1) + seat2); // 10404
+        codes.push('1' + cls.slice(1) + seat);  // 1044
+      } else if (cls.startsWith('8')) {
+        codes.push('2' + cls.slice(1) + seat2); // 20123
+        codes.push('2' + cls.slice(1) + seat);  // 20123
+      } else if (cls.startsWith('9')) {
+        codes.push('3' + cls.slice(1) + seat2);
+        codes.push('3' + cls.slice(1) + seat);
+      }
+
+      const match = codes.some(code => code.toLowerCase().includes(q)) || 
+                    name.includes(q) || 
+                    c.name.toLowerCase().includes(q) ||
+                    (c.teacher && c.teacher.toLowerCase().includes(q)) ||
+                    (c.location && c.location.toLowerCase().includes(q));
+      if (!match) return false;
+    }
+
+    return true;
+  });
+
+  // 排序：嚴格依 (年級、班級、座號) 遞增
+  filtered.sort((a, b) => {
+    const parseKey = (s) => {
+      let cls = parseInt(s.class, 10) || 0;
+      let grade = 7;
+      let classNum = 1;
+      if (cls >= 700) {
+        grade = Math.floor(cls / 100);
+        classNum = cls % 100;
+      } else if (cls >= 100) {
+        grade = Math.floor(cls / 100) + 6;
+        classNum = cls % 100;
+      }
+      let seat = parseInt(s.seat, 10) || 0;
+      return grade * 10000 + classNum * 100 + seat;
+    };
+    return parseKey(a.student) - parseKey(b.student);
+  });
+
+  // 更新計數
+  if (matchedCountEl) matchedCountEl.textContent = `${filtered.length} 人`;
+  if (footerSummaryEl) footerSummaryEl.textContent = `顯示 ${filtered.length} 筆 / 全校共 ${totalAllStudents} 筆`;
+
+  if (filtered.length === 0) {
+    tableBody.innerHTML = '';
+    if (emptyState) emptyState.classList.remove('hidden');
+    return;
+  }
+
+  if (emptyState) emptyState.classList.add('hidden');
+
+  tableBody.innerHTML = filtered.map((item, idx) => {
+    const s = item.student;
+    const c = item.club;
+    const att = s.attendance && s.attendance[currentDate] ? s.attendance[currentDate] : { p7: s.isGifted ? '免' : 'O', p8: 'O' };
+
+    let p7Badge = att.p7 === 'X' 
+      ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300">7節: 缺席</span>'
+      : (att.p7 === '免' 
+        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-300">7節: 免</span>'
+        : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">7節: 出席</span>');
+
+    let p8Badge = att.p8 === 'X'
+      ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300">8節: 缺席</span>'
+      : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">8節: 出席</span>';
+
+    let genderBadge = s.gender === '男' 
+      ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-100 text-blue-700 font-bold">男</span>'
+      : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-pink-100 text-pink-700 font-bold">女</span>';
+
+    let extraBadges = '';
+    if (s.role) {
+      extraBadges += `<span class="px-1.5 py-0.5 rounded text-[10px] bg-amber-100 text-amber-800 font-bold border border-amber-300">${escapeHtml(s.role)}</span>`;
+    }
+    if (s.isGifted) {
+      extraBadges += `<span class="px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-800 font-bold border border-purple-300" title="資優鑑定生·第7節免出席">資優生</span>`;
+    }
+
+    return `
+      <tr class="hover:bg-slate-50 transition border-b border-slate-100">
+        <td class="px-3.5 py-3 text-center text-slate-400 font-mono font-semibold">${idx + 1}</td>
+        <td class="px-3 py-3 font-mono font-bold text-slate-800 whitespace-nowrap">
+          <span class="bg-slate-100 px-2 py-1 rounded-md text-slate-700 border border-slate-200">
+            ${s.class}班 ${s.seat}號
+          </span>
+        </td>
+        <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">${escapeHtml(s.name)}</span>
+            ${extraBadges}
+          </div>
+        </td>
+        <td class="px-3 py-3 text-center whitespace-nowrap">${genderBadge}</td>
+        <td class="px-4 py-3 whitespace-nowrap">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-bold text-xs border border-indigo-200">
+            <i class="fa-solid fa-users text-indigo-500 text-[10px]"></i>
+            ${escapeHtml(c.name)}
+          </span>
+        </td>
+        <td class="px-3 py-3 text-slate-700 whitespace-nowrap">
+          <span class="font-semibold">${escapeHtml(c.teacher || '—')}</span>
+        </td>
+        <td class="px-3 py-3 text-slate-600 whitespace-nowrap">
+          <span class="text-xs text-slate-500">${escapeHtml(c.location || '—')}</span>
+        </td>
+        <td class="px-3 py-3 text-center whitespace-nowrap">
+          <span class="text-[11px] font-bold ${c.fee && c.fee !== '無' ? 'text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200' : 'text-slate-400'}">
+            ${escapeHtml(c.fee || '無')}
+          </span>
+        </td>
+        <td class="px-3 py-3 text-center whitespace-nowrap">
+          <div class="flex items-center justify-center gap-1">
+            ${p7Badge}
+            ${p8Badge}
+          </div>
+        </td>
+        <td class="px-3 py-3 text-center whitespace-nowrap">
+          <button 
+            type="button" 
+            onclick="jumpFromDirectoryToClub('${c.id}', ${s.num})" 
+            class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 font-bold rounded-lg border border-blue-200 transition text-[11px] inline-flex items-center gap-1 cursor-pointer shadow-xs"
+            title="切換至該社團並定位該生"
+          >
+            <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
+            <span>前往本社點名</span>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function jumpFromDirectoryToClub(clubId, studentNum) {
+  switchViewMode('rollcall');
+  jumpToStudentInClub(clubId, studentNum);
+  const club = appData.clubs.find(c => c.id === clubId);
+  const student = club ? club.students.find(s => s.num === studentNum) : null;
+  if (student && club) {
+    showToast(`🎯 已切換至【${club.name}】，為您定位【${student.class}班${student.seat}號 ${student.name}】！`, 'success');
+  }
+}
+
+function setDirectorySearch(val) {
+  dirSearchQuery = val;
+  const input = document.getElementById('dir-search-input');
+  if (input) {
+    input.value = val;
+    const clearBtn = document.getElementById('btn-dir-search-clear');
+    if (clearBtn) clearBtn.classList.remove('hidden');
+  }
+  renderStudentDirectory();
+}
+
+function clearDirectorySearch() {
+  dirSearchQuery = '';
+  const input = document.getElementById('dir-search-input');
+  if (input) input.value = '';
+  const clearBtn = document.getElementById('btn-dir-search-clear');
+  if (clearBtn) clearBtn.classList.add('hidden');
+  renderStudentDirectory();
+}
+
+function resetDirectoryFilters() {
+  dirSearchQuery = '';
+  dirGradeFilter = 'ALL';
+  dirClubFilter = 'ALL';
+  dirGenderFilter = 'ALL';
+
+  const input = document.getElementById('dir-search-input');
+  if (input) input.value = '';
+  const clearBtn = document.getElementById('btn-dir-search-clear');
+  if (clearBtn) clearBtn.classList.add('hidden');
+
+  const gradeFilter = document.getElementById('dir-grade-filter');
+  if (gradeFilter) gradeFilter.value = 'ALL';
+  const clubFilter = document.getElementById('dir-club-filter');
+  if (clubFilter) clubFilter.value = 'ALL';
+  const genderFilter = document.getElementById('dir-gender-filter');
+  if (genderFilter) genderFilter.value = 'ALL';
+
+  renderStudentDirectory();
+  showToast('🔄 已重置所有學生社團查詢篩選條件！', 'info');
+}
+
+function exportDirectoryExcel() {
+  if (typeof XLSX === 'undefined') {
+    alert('❌ 尚未載入 Excel 處理模組，請檢查網路連線！');
+    return;
+  }
+  if (!appData || !appData.clubs) return;
+
+  // 匯集全校所有社團學生
+  let allEntries = [];
+  appData.clubs.forEach(club => {
+    club.students.forEach(student => {
+      allEntries.push({ student, club });
+    });
+  });
+
+  // 依照年班座號遞增排序
+  allEntries.sort((a, b) => {
+    const parseKey = (s) => {
+      let cls = parseInt(s.class, 10) || 0;
+      let grade = 7;
+      let classNum = 1;
+      if (cls >= 700) {
+        grade = Math.floor(cls / 100);
+        classNum = cls % 100;
+      } else if (cls >= 100) {
+        grade = Math.floor(cls / 100) + 6;
+        classNum = cls % 100;
+      }
+      let seat = parseInt(s.seat, 10) || 0;
+      return grade * 10000 + classNum * 100 + seat;
+    };
+    return parseKey(a.student) - parseKey(b.student);
+  });
+
+  const exportRows = allEntries.map((item, idx) => {
+    const s = item.student;
+    const c = item.club;
+    const att = s.attendance && s.attendance[currentDate] ? s.attendance[currentDate] : { p7: s.isGifted ? '免' : 'O', p8: 'O', note: '' };
+    
+    let specialNote = '';
+    if (s.isGifted) specialNote = '資優鑑定生(第7節免出席)';
+    if (s.role) specialNote = specialNote ? `${specialNote} / ${s.role}` : s.role;
+
+    return {
+      '項次': idx + 1,
+      '班級': s.class,
+      '座號': s.seat,
+      '學生姓名': s.name,
+      '性別': s.gender,
+      '幹部/特殊身份': specialNote,
+      '所屬社團': c.name,
+      '指導教師': c.teacher || '',
+      '活動教室': c.location,
+      '社團費用': c.fee || '無',
+      '點名日期': currentDate,
+      '第7節出缺席': att.p7 || 'O',
+      '第8節出缺席': att.p8 || 'O',
+      '點名備註': att.note || ''
+    };
+  });
+
+  const ws = XLSX.utils.json_to_sheet(exportRows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, '全校社團名冊');
+
+  const nowStr = new Date().toISOString().slice(0, 10);
+  XLSX.writeFile(wb, `南投國中_全校學生社團名冊_115學年度_${nowStr}.xlsx`);
+  showToast('📥 已成功匯出全校學生社團名冊 Excel 活頁簿！', 'success');
+}
+
+function printDirectoryList() {
+  if (!appData || !appData.clubs) return;
+
+  const printTitleEl = document.getElementById('print-school-title');
+  const printClubEl = document.getElementById('print-club-info');
+  const printTableBody = document.getElementById('print-table-body');
+
+  if (printTitleEl) {
+    printTitleEl.textContent = `南投縣立南投國民中學 115學年度 第一學期 全校學生社團清冊`;
+  }
+
+  if (printClubEl) {
+    printClubEl.innerHTML = `
+      <div><strong>清冊類別：</strong>全校社員所屬社團總清冊</div>
+      <div><strong>社團總數：</strong>13 個社團</div>
+      <div><strong>列印日期：</strong>${formatRocDate(currentDate)}</div>
+      <div><strong>全校總人數：</strong>258 位學生</div>
+    `;
+  }
+
+  let allEntries = [];
+  appData.clubs.forEach(club => {
+    club.students.forEach(student => {
+      allEntries.push({ student, club });
+    });
+  });
+
+  allEntries.sort((a, b) => {
+    const parseKey = (s) => {
+      let cls = parseInt(s.class, 10) || 0;
+      let grade = 7;
+      let classNum = 1;
+      if (cls >= 700) {
+        grade = Math.floor(cls / 100);
+        classNum = cls % 100;
+      } else if (cls >= 100) {
+        grade = Math.floor(cls / 100) + 6;
+        classNum = cls % 100;
+      }
+      let seat = parseInt(s.seat, 10) || 0;
+      return grade * 10000 + classNum * 100 + seat;
+    };
+    return parseKey(a.student) - parseKey(b.student);
+  });
+
+  if (printTableBody) {
+    printTableBody.innerHTML = allEntries.map((item, idx) => {
+      const s = item.student;
+      const c = item.club;
+      const att = s.attendance && s.attendance[currentDate] ? s.attendance[currentDate] : { p7: s.isGifted ? '免' : 'O', p8: 'O' };
+      let printName = s.name;
+      if (s.role) printName += ` <span style="font-size: 8pt;">(${s.role})</span>`;
+      if (s.isGifted) printName += ` <span style="font-size: 8pt; color: #7e22ce;">[資優生·免7節]</span>`;
+
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${s.class}</td>
+          <td>${s.seat}</td>
+          <td style="font-weight: bold; text-align: left; padding-left: 8px;">${printName}</td>
+          <td>${s.gender}</td>
+          <td style="font-weight: bold; text-align: left; padding-left: 8px; font-size: 10pt;">${c.name}</td>
+          <td style="text-align: left; padding-left: 6px; font-size: 9pt;">${c.teacher || '—'}</td>
+          <td style="text-align: left; padding-left: 6px; font-size: 8.5pt;">${c.location} (7節:${att.p7 || 'O'} / 8節:${att.p8 || 'O'})</td>
+        </tr>
+      `;
+    }).join('');
   }
 
   window.print();
