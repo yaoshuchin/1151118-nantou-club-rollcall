@@ -46,6 +46,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -83,6 +84,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -120,6 +122,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -157,6 +160,7 @@
           "gender": "男",
           "role": "社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -194,6 +198,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -231,6 +236,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -268,6 +274,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -305,6 +312,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -342,32 +350,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -379,6 +388,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -416,6 +426,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -453,6 +464,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -490,6 +502,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -527,6 +540,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -564,32 +578,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -601,6 +616,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -638,6 +654,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -675,6 +692,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -712,6 +730,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -749,6 +768,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -786,6 +806,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -823,6 +844,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -860,6 +882,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -897,6 +920,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -934,6 +958,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1012,32 +1037,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1049,32 +1075,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1086,6 +1113,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1123,6 +1151,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1160,6 +1189,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1197,32 +1227,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1234,6 +1265,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1271,6 +1303,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1308,6 +1341,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1345,6 +1379,7 @@
           "gender": "男",
           "role": "副社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1382,6 +1417,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1419,6 +1455,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1492,32 +1529,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1529,6 +1567,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1566,6 +1605,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1603,32 +1643,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1640,6 +1681,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1677,32 +1719,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1714,32 +1757,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1751,6 +1795,7 @@
           "gender": "女",
           "role": "社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1788,32 +1833,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -1825,6 +1871,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1862,6 +1909,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1899,6 +1947,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1936,6 +1985,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -1973,32 +2023,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -2010,6 +2061,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2047,6 +2099,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2084,6 +2137,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2121,6 +2175,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2158,6 +2213,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2195,6 +2251,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2262,6 +2319,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2299,6 +2357,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2336,6 +2395,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2373,6 +2433,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2410,6 +2471,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2447,6 +2509,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2484,6 +2547,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2521,6 +2585,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2558,32 +2623,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -2595,6 +2661,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2632,32 +2699,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -2669,6 +2737,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2706,6 +2775,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2743,6 +2813,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2780,6 +2851,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2817,6 +2889,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2854,6 +2927,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2891,6 +2965,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2928,6 +3003,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -2965,6 +3041,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3002,6 +3079,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3080,6 +3158,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3117,6 +3196,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3154,6 +3234,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3191,6 +3272,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3228,6 +3310,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3265,6 +3348,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3302,6 +3386,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3339,32 +3424,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -3376,6 +3462,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3413,6 +3500,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3450,6 +3538,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3487,6 +3576,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3524,6 +3614,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3561,6 +3652,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3598,6 +3690,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3635,32 +3728,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -3672,6 +3766,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3709,6 +3804,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3746,6 +3842,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3783,32 +3880,33 @@
           "gender": "女",
           "role": "",
           "isGifted": true,
-          "specialTag": "資優生(第7節免出席)",
+          "noPeriod8": true,
+          "specialTag": "資優生(第7節免出席) / 第8節未上",
           "attendance": {
             "2026-10-06": {
               "p7": "免",
-              "p8": "O",
-              "note": "資優鑑定生不用上第7節，不用出席"
+              "p8": "/",
+              "note": "資優鑑定生不用上第7節，不用出席；未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "免",
-              "p8": "O",
-              "note": "資優鑑定生不用上第7節，不用出席"
+              "p8": "/",
+              "note": "資優鑑定生不用上第7節，不用出席；未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "免",
-              "p8": "O",
-              "note": "資優鑑定生不用上第7節，不用出席"
+              "p8": "/",
+              "note": "資優鑑定生不用上第7節，不用出席；未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "免",
-              "p8": "O",
-              "note": "資優鑑定生不用上第7節，不用出席"
+              "p8": "/",
+              "note": "資優鑑定生不用上第7節，不用出席；未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "免",
-              "p8": "O",
-              "note": "資優鑑定生不用上第7節，不用出席"
+              "p8": "/",
+              "note": "資優鑑定生不用上第7節，不用出席；未上第8節輔導課"
             }
           }
         },
@@ -3820,6 +3918,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3857,6 +3956,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3894,6 +3994,7 @@
           "gender": "女",
           "role": "社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3931,6 +4032,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -3968,32 +4070,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -4005,6 +4108,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4042,32 +4146,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         }
@@ -4115,6 +4220,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4152,6 +4258,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4189,6 +4296,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4226,6 +4334,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4263,6 +4372,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4300,6 +4410,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4337,32 +4448,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -4374,6 +4486,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4411,6 +4524,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4448,6 +4562,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4485,6 +4600,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4522,32 +4638,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -4559,6 +4676,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4596,6 +4714,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4633,6 +4752,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4670,6 +4790,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4707,6 +4828,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4744,6 +4866,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4781,6 +4904,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4818,6 +4942,7 @@
           "gender": "女",
           "role": "社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4855,6 +4980,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4892,32 +5018,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -4929,6 +5056,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -4966,6 +5094,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5003,32 +5132,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -5040,6 +5170,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5123,6 +5254,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5160,6 +5292,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5197,6 +5330,7 @@
           "gender": "男",
           "role": "副社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5234,6 +5368,7 @@
           "gender": "男",
           "role": "幹部",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5271,6 +5406,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5308,6 +5444,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5345,6 +5482,7 @@
           "gender": "男",
           "role": "",
           "isGifted": true,
+          "noPeriod8": false,
           "specialTag": "資優生(第7節免出席)",
           "attendance": {
             "2026-10-06": {
@@ -5382,6 +5520,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5419,6 +5558,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5456,6 +5596,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5493,32 +5634,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -5530,6 +5672,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5567,6 +5710,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5604,6 +5748,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5641,6 +5786,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5678,6 +5824,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5715,6 +5862,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5752,6 +5900,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5789,6 +5938,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5826,6 +5976,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5863,6 +6014,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5900,6 +6052,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5937,6 +6090,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -5974,6 +6128,7 @@
           "gender": "男",
           "role": "社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6011,6 +6166,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6048,6 +6204,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6085,32 +6242,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -6122,6 +6280,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6159,6 +6318,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6196,6 +6356,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6233,6 +6394,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6270,6 +6432,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6307,6 +6470,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6344,6 +6508,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6417,6 +6582,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6454,6 +6620,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6491,6 +6658,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6528,6 +6696,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6565,6 +6734,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6602,32 +6772,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -6639,6 +6810,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6676,6 +6848,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6713,6 +6886,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6750,32 +6924,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -6787,32 +6962,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -6824,6 +7000,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6861,6 +7038,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -6898,32 +7076,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -6935,32 +7114,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -6972,6 +7152,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7009,6 +7190,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7046,6 +7228,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7083,6 +7266,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7120,6 +7304,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7157,6 +7342,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7194,6 +7380,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7231,6 +7418,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7268,6 +7456,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7305,6 +7494,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7342,6 +7532,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7379,6 +7570,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7416,6 +7608,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7483,6 +7676,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7520,6 +7714,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7557,6 +7752,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7594,32 +7790,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -7631,6 +7828,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7668,6 +7866,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7705,6 +7904,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7742,6 +7942,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7779,6 +7980,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7816,6 +8018,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7853,6 +8056,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7890,6 +8094,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7927,6 +8132,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -7964,6 +8170,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8001,6 +8208,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8038,6 +8246,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8075,6 +8284,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8112,6 +8322,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8149,6 +8360,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8186,6 +8398,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8223,6 +8436,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8290,6 +8504,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8327,6 +8542,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8364,6 +8580,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8401,6 +8618,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8438,32 +8656,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -8475,6 +8694,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8512,32 +8732,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -8549,6 +8770,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8586,6 +8808,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8623,32 +8846,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -8660,6 +8884,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8697,6 +8922,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8734,32 +8960,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -8771,6 +8998,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8808,32 +9036,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -8845,6 +9074,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8882,6 +9112,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8919,6 +9150,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -8956,32 +9188,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -8993,6 +9226,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9066,6 +9300,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9103,6 +9338,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9140,6 +9376,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9177,6 +9414,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9214,32 +9452,33 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -9251,6 +9490,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9288,6 +9528,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9325,6 +9566,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9362,6 +9604,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9399,6 +9642,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9436,6 +9680,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9473,6 +9718,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9510,6 +9756,7 @@
           "gender": "女",
           "role": "社長",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9547,6 +9794,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9620,32 +9868,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-10-06": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-13": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-20": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-10-27": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-11-03": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -9657,6 +9906,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9694,6 +9944,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9731,6 +9982,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-10-06": {
@@ -9798,32 +10050,33 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
-          "specialTag": "",
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
           "attendance": {
             "2026-09-01": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-09-08": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-09-15": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-09-22": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             },
             "2026-09-29": {
               "p7": "O",
-              "p8": "O",
-              "note": ""
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         },
@@ -9831,10 +10084,11 @@
           "num": 2,
           "class": "203",
           "seat": "12",
-          "name": "彭奕菲",
+          "name": "彭翊菲",
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-09-01": {
@@ -9872,6 +10126,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-09-01": {
@@ -9909,6 +10164,7 @@
           "gender": "女",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-09-01": {
@@ -9946,6 +10202,7 @@
           "gender": "男",
           "role": "",
           "isGifted": false,
+          "noPeriod8": false,
           "specialTag": "",
           "attendance": {
             "2026-09-01": {

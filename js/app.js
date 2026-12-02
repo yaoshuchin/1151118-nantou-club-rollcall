@@ -12,17 +12,19 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v5 確保 2026-12-02 社團名單異動（匹克球社、自媒體創意社、拔河社、口琴社），並完整保留既有出缺席紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v5';
+// 更新至 v6 確保 2026-12-02 未上第8節輔導課學生註記與斜線('/')顯示，並完整保留既有出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v6';
 
-// 點名分類：主要為出席與缺席，資優生第7節為免出席
+// 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
 const STATUS_CYCLE_GIFTED_P7 = ['免', 'O', 'X'];
+const STATUS_CYCLE_NO_P8 = ['/', 'O', 'X'];
 
 const STATUS_LABELS = {
   'O': { text: '出席', bg: 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200', icon: 'fa-check' },
   'X': { text: '缺席', bg: 'bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200', icon: 'fa-xmark' },
   '免': { text: '免出席', bg: 'bg-purple-100 text-purple-800 border-purple-300 hover:bg-purple-200', icon: 'fa-user-graduate' },
+  '/': { text: '未上', bg: 'bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200', icon: 'fa-slash' },
   '':  { text: '未記', bg: 'bg-slate-50 text-slate-400 border-slate-200', icon: 'fa-minus' }
 };
 
@@ -120,9 +122,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v4, v3, v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v5, v4, v3, v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v4')
+      saved = localStorage.getItem('nantou_clubs_database_115_v5')
+        || localStorage.getItem('nantou_clubs_database_115_v4')
         || localStorage.getItem('nantou_clubs_database_115_v3')
         || localStorage.getItem('nantou_clubs_database_115_v2');
     }
@@ -132,12 +135,14 @@ function loadData() {
       removeTransferredStudents();
       applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
+      ensureNoPeriod8Annotations();
       saveData();
     } else if (typeof INITIAL_CLUBS_DATA !== 'undefined') {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
       removeTransferredStudents();
       applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
+      ensureNoPeriod8Annotations();
       saveData();
     } else {
       console.error('No initial data available');
@@ -149,6 +154,7 @@ function loadData() {
       removeTransferredStudents();
       applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
+      ensureNoPeriod8Annotations();
     }
   }
 
@@ -383,6 +389,62 @@ function ensureGiftedAnnotations() {
             if (!student.attendance[d].p8) student.attendance[d].p8 = 'O';
             if (!student.attendance[d].note) {
               student.attendance[d].note = '資優鑑定生不用上第7節，不用出席';
+            }
+          }
+        });
+      }
+    });
+  });
+}
+
+/**
+ * 確保未參加第 8 節輔導課之一二年級學生註記與第 8 節斜線 ('/') 確實套用（保留第 7 節既有紀錄）
+ */
+function ensureNoPeriod8Annotations() {
+  if (!appData || !appData.clubs) return;
+
+  const noPeriod8Names = new Set([
+    '何苜維', '余明曄', '劉芷含', '吳冠宏', '吳詩晴', '呂宥橗', '廖冠昱', '廖宜璇',
+    '廖豈芳', '曹祥珉', '李丞閎', '李佳成', '李建智', '林以絜', '林彤諾', '林昱岑',
+    '林祺勝', '林筠軒', '楊景蓉', '沈芳愉', '簡子茜', '簡宏宇', '簡荃蓁', '胡宜容',
+    '莊予靖', '藍禹晴', '詹瑜彤', '謝亦琁', '賴姿璇', '賴宥蓁', '陳姿羽', '陳永昕',
+    '陳玟陵', '陳紅妘', '陳語瞳', '高彩綾', '黃儷綸', '黃馨蒂'
+  ]);
+
+  appData.clubs.forEach(club => {
+    const dates = club.activeDates || appData.tuesdayDates || [];
+    club.students.forEach(student => {
+      const clsStr = String(student.class || '').trim();
+      const isGrade7or8 = clsStr && ['1', '2', '7', '8'].includes(clsStr[0]);
+      // 同步處理 國樂團(集訓/校隊) 內的 彭奕菲 -> 彭翊菲（有參加輔導課）
+      if (club.id === 'orch_band' && student.name === '彭奕菲') {
+        student.name = '彭翊菲';
+      }
+
+      if (isGrade7or8 && noPeriod8Names.has(student.name)) {
+        const wasMarked = Boolean(student.noPeriod8);
+        student.noPeriod8 = true;
+        student.specialTag = student.isGifted
+          ? '資優生(第7節免出席) / 第8節未上'
+          : '第8節未上(無輔導課)';
+
+        const defaultP7 = student.isGifted ? '免' : 'O';
+        const defaultNote = student.isGifted
+          ? '資優鑑定生不用上第7節，不用出席；未上第8節輔導課'
+          : '未上第8節輔導課';
+
+        if (!student.attendance) student.attendance = {};
+        dates.forEach(d => {
+          if (!student.attendance[d]) {
+            student.attendance[d] = { p7: defaultP7, p8: '/', note: defaultNote };
+          } else {
+            if (!wasMarked || !student.attendance[d].p8 || student.attendance[d].p8 === 'O') {
+              student.attendance[d].p8 = '/';
+            }
+            if (!student.attendance[d].note) {
+              student.attendance[d].note = defaultNote;
+            } else if (student.isGifted && !student.attendance[d].note.includes('未上第8節')) {
+              student.attendance[d].note += '；未上第8節輔導課';
             }
           }
         });
@@ -843,18 +905,27 @@ function renderStudentList() {
   }
 
   tableBody.innerHTML = students.map((s, idx) => {
-    // 預設點名：資優生第7節免到，其餘預設出席 O
-    const defaultP7 = s.isGifted ? '免' : 'O';
-    const defaultNote = s.isGifted ? '資優鑑定生不用上第7節，不用出席' : '';
-    const att = s.attendance[currentDate] || { p7: defaultP7, p8: 'O', note: defaultNote };
-    
-    const p7Meta = STATUS_LABELS[att.p7] || STATUS_LABELS['O'];
-    const p8Meta = STATUS_LABELS[att.p8] || STATUS_LABELS['O'];
-    const isPres = s.role === '社長' || (s.role && s.role.includes('社'));
+    // 預設點名：資優生第7節免到，未上輔導課學生第8節為 '/'，其餘預設出席 O
     const isGifted = Boolean(s.isGifted);
+    const isNoP8 = Boolean(s.noPeriod8);
+    const defaultP7 = isGifted ? '免' : 'O';
+    const defaultP8 = isNoP8 ? '/' : 'O';
+    const defaultNote = isGifted
+      ? (isNoP8 ? '資優鑑定生不用上第7節，不用出席；未上第8節輔導課' : '資優鑑定生不用上第7節，不用出席')
+      : (isNoP8 ? '未上第8節輔導課' : '');
+    const att = s.attendance[currentDate] || { p7: defaultP7, p8: defaultP8, note: defaultNote };
+    
+    const p7Val = att.p7 || defaultP7;
+    const p8Val = att.p8 || defaultP8;
+    const p7Meta = STATUS_LABELS[p7Val] || STATUS_LABELS['O'];
+    const p8Meta = STATUS_LABELS[p8Val] || STATUS_LABELS['O'];
+    const isPres = s.role === '社長' || (s.role && s.role.includes('社'));
+    const p8SlashStyle = p8Val === '/'
+      ? 'style="background-image: linear-gradient(to top right, transparent calc(50% - 1px), #64748b, transparent calc(50% + 1px));"'
+      : '';
 
     return `
-      <tr class="hover:bg-slate-50/80 transition-colors border-b border-slate-100 student-row ${isGifted ? 'bg-purple-50/30' : ''}" data-student-num="${s.num}">
+      <tr class="hover:bg-slate-50/80 transition-colors border-b border-slate-100 student-row ${isGifted ? 'bg-purple-50/30' : (isNoP8 ? 'bg-slate-50/60' : '')}" data-student-num="${s.num}">
         <!-- 序號 -->
         <td class="px-3 py-3 text-center text-xs font-mono text-slate-400">
           ${s.num || idx + 1}
@@ -867,12 +938,13 @@ function renderStudentList() {
           </span>
         </td>
 
-        <!-- 姓名與身份註記 (社長 / 資優生) -->
+        <!-- 姓名與身份註記 (社長 / 資優生 / 未上第8節) -->
         <td class="px-4 py-3 whitespace-nowrap">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="font-bold text-slate-900 text-base">${s.name}</span>
             ${isPres ? '<span class="text-xs bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded shadow-sm">👑 社長</span>' : ''}
             ${isGifted ? '<span class="text-xs bg-purple-100 text-purple-800 font-bold px-2 py-0.5 rounded-full border border-purple-200 shadow-sm flex items-center gap-1"><i class="fa-solid fa-graduation-cap"></i> 資優生 (第7節免出席)</span>' : ''}
+            ${isNoP8 ? '<span class="text-xs bg-slate-200 text-slate-700 font-bold px-2 py-0.5 rounded-full border border-slate-300 shadow-sm flex items-center gap-1"><i class="fa-solid fa-slash"></i> 未上第8節</span>' : ''}
             ${s.gender ? `<span class="text-xs text-slate-400 ml-1">(${s.gender})</span>` : ''}
           </div>
         </td>
@@ -887,29 +959,30 @@ function renderStudentList() {
           >
             <i class="fa-solid ${p7Meta.icon} text-xs"></i>
             <span>${p7Meta.text}</span>
-            <span class="font-mono text-xs opacity-80">(${att.p7 || 'O'})</span>
+            <span class="font-mono text-xs opacity-80">(${p7Val})</span>
           </button>
         </td>
 
-        <!-- 第8節 點名狀態 (出席 O / 缺席 X) -->
+        <!-- 第8節 點名狀態 (出席 O / 缺席 X / 未上第8節 /) -->
         <td class="px-3 py-3 text-center">
           <button 
             type="button"
             onclick="cycleStatus('${club.id}', ${s.num}, 'p8')"
-            title="點擊切換點名狀態 (出席 / 缺席)"
+            title="${isNoP8 ? '未參加第8節輔導課 (第8節免上/畫斜線)' : '點擊切換點名狀態 (出席 / 缺席)'}"
+            ${p8SlashStyle}
             class="status-btn px-4 py-1.5 rounded-xl border text-sm font-bold shadow-sm inline-flex items-center gap-1.5 ${p8Meta.bg}"
           >
             <i class="fa-solid ${p8Meta.icon} text-xs"></i>
             <span>${p8Meta.text}</span>
-            <span class="font-mono text-xs opacity-80">(${att.p8 || 'O'})</span>
+            <span class="font-mono text-xs opacity-80">(${p8Val})</span>
           </button>
         </td>
 
-        <!-- 違規與備註欄位 (資優生預填不用上第7節) -->
+        <!-- 違規與備註欄位 (資優生/未上第8節預填) -->
         <td class="px-3 py-3">
           <input 
             type="text" 
-            value="${escapeHtml(att.note !== undefined ? att.note : (isGifted ? '資優鑑定生不用上第7節，不用出席' : ''))}" 
+            value="${escapeHtml(att.note !== undefined ? att.note : defaultNote)}" 
             placeholder="點擊輸入課堂紀律/違規/表現備註..."
             onblur="updateStudentNote('${club.id}', ${s.num}, this.value)"
             class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition bg-white"
@@ -950,19 +1023,26 @@ function cycleStatus(clubId, studentNum, period) {
   if (!student) return;
 
   const defaultP7 = student.isGifted ? '免' : 'O';
-  const defaultNote = student.isGifted ? '資優鑑定生不用上第7節，不用出席' : '';
+  const defaultP8 = student.noPeriod8 ? '/' : 'O';
+  const defaultNote = student.isGifted
+    ? (student.noPeriod8 ? '資優鑑定生不用上第7節，不用出席；未上第8節輔導課' : '資優鑑定生不用上第7節，不用出席')
+    : (student.noPeriod8 ? '未上第8節輔導課' : '');
 
   if (!student.attendance[currentDate]) {
-    student.attendance[currentDate] = { p7: defaultP7, p8: 'O', note: defaultNote };
+    student.attendance[currentDate] = { p7: defaultP7, p8: defaultP8, note: defaultNote };
   }
 
-  const currentVal = student.attendance[currentDate][period] || (period === 'p7' ? defaultP7 : 'O');
+  const currentVal = student.attendance[currentDate][period] || (period === 'p7' ? defaultP7 : defaultP8);
   let nextVal = 'O';
 
   if (student.isGifted && period === 'p7') {
     // 資優生第7節：免 -> O -> X -> 免 循環
     const idx = STATUS_CYCLE_GIFTED_P7.indexOf(currentVal);
     nextVal = idx === -1 ? '免' : STATUS_CYCLE_GIFTED_P7[(idx + 1) % STATUS_CYCLE_GIFTED_P7.length];
+  } else if (student.noPeriod8 && period === 'p8') {
+    // 未上第8節輔導課：/ -> O -> X -> / 循環
+    const idx = STATUS_CYCLE_NO_P8.indexOf(currentVal);
+    nextVal = idx === -1 ? '/' : STATUS_CYCLE_NO_P8[(idx + 1) % STATUS_CYCLE_NO_P8.length];
   } else {
     // 點名分為「出席」與「缺席」：單鍵直接二元切換
     nextVal = currentVal === 'O' ? 'X' : 'O';
@@ -980,8 +1060,10 @@ function syncStudentP7ToP8(clubId, studentNum) {
   const student = club.students.find(s => s.num === studentNum);
   if (!student || !student.attendance[currentDate]) return;
 
-  // 資優生第7節免出席，第8節正常上課預設出席
-  if (student.isGifted && student.attendance[currentDate].p7 === '免') {
+  // 未上第8節輔導課學生維持斜線 '/'；資優生第7節免出席，第8節正常上課預設出席
+  if (student.noPeriod8) {
+    student.attendance[currentDate].p8 = '/';
+  } else if (student.isGifted && student.attendance[currentDate].p7 === '免') {
     student.attendance[currentDate].p8 = 'O';
   } else {
     student.attendance[currentDate].p8 = student.attendance[currentDate].p7;
@@ -1365,17 +1447,21 @@ function markAllPresent() {
 
   club.students.forEach(s => {
     const isG = Boolean(s.isGifted);
+    const isNoP8 = Boolean(s.noPeriod8);
+    const defaultNote = isG
+      ? (isNoP8 ? '資優鑑定生不用上第7節，不用出席；未上第8節輔導課' : '資優鑑定生不用上第7節，不用出席')
+      : (isNoP8 ? '未上第8節輔導課' : '');
     if (!s.attendance[currentDate]) {
       s.attendance[currentDate] = { 
         p7: isG ? '免' : 'O', 
-        p8: 'O', 
-        note: isG ? '資優鑑定生不用上第7節，不用出席' : '' 
+        p8: isNoP8 ? '/' : 'O', 
+        note: defaultNote 
       };
     } else {
       s.attendance[currentDate].p7 = isG ? '免' : 'O';
-      s.attendance[currentDate].p8 = 'O';
-      if (isG && !s.attendance[currentDate].note) {
-        s.attendance[currentDate].note = '資優鑑定生不用上第7節，不用出席';
+      s.attendance[currentDate].p8 = isNoP8 ? '/' : 'O';
+      if ((isG || isNoP8) && !s.attendance[currentDate].note) {
+        s.attendance[currentDate].note = defaultNote;
       }
     }
   });
@@ -1384,7 +1470,9 @@ function markAllPresent() {
   renderStudentList();
   renderStatsDashboard();
   const hasGifted = club.students.some(s => s.isGifted);
-  showToast(`✅ ${club.name} 全體已標記【全員出席 (O)】${hasGifted ? '（資優生第7節維持免出席）' : ''}`, 'success');
+  const hasNoP8 = club.students.some(s => s.noPeriod8);
+  const extraMsg = [hasGifted ? '資優生第7節維持免出席' : '', hasNoP8 ? '未上第8節維持斜線' : ''].filter(Boolean).join('、');
+  showToast(`✅ ${club.name} 全體已標記【全員出席 (O)】${extraMsg ? `（${extraMsg}）` : ''}`, 'success');
 }
 
 function syncPeriod7ToPeriod8() {
@@ -1393,7 +1481,9 @@ function syncPeriod7ToPeriod8() {
 
   club.students.forEach(s => {
     if (s.attendance[currentDate]) {
-      if (s.isGifted && s.attendance[currentDate].p7 === '免') {
+      if (s.noPeriod8) {
+        s.attendance[currentDate].p8 = '/';
+      } else if (s.isGifted && s.attendance[currentDate].p7 === '免') {
         s.attendance[currentDate].p8 = 'O';
       } else {
         s.attendance[currentDate].p8 = s.attendance[currentDate].p7;
@@ -1413,7 +1503,10 @@ function clearCurrentDateAttendance() {
 
   if (confirm(`確定要清除【${club.name}】在【${formatRocDate(currentDate)}】的所有點名紀錄嗎？`)) {
     club.students.forEach(s => {
-      s.attendance[currentDate] = { p7: '', p8: '', note: s.isGifted ? '資優鑑定生不用上第7節，不用出席' : '' };
+      const note = s.isGifted
+        ? (s.noPeriod8 ? '資優鑑定生不用上第7節，不用出席；未上第8節輔導課' : '資優鑑定生不用上第7節，不用出席')
+        : (s.noPeriod8 ? '未上第8節輔導課' : '');
+      s.attendance[currentDate] = { p7: '', p8: s.noPeriod8 ? '/' : '', note };
     });
 
     saveData();
@@ -1432,22 +1525,24 @@ function renderStatsDashboard() {
 
   const total = club.students.length;
   let p7Present = 0, p7Absent = 0, p7Exempt = 0;
-  let p8Present = 0, p8Absent = 0;
+  let p8Present = 0, p8Absent = 0, p8Exempt = 0;
 
   club.students.forEach(s => {
-    const att = s.attendance[currentDate] || { p7: 'O', p8: 'O' };
+    const att = s.attendance[currentDate] || { p7: s.isGifted ? '免' : 'O', p8: s.noPeriod8 ? '/' : 'O' };
     if (att.p7 === 'O') p7Present++;
     else if (att.p7 === 'X') p7Absent++;
     else if (att.p7 === '免' || s.isGifted) p7Exempt++;
 
     if (att.p8 === 'O') p8Present++;
     else if (att.p8 === 'X') p8Absent++;
+    else if (att.p8 === '/' || s.noPeriod8) p8Exempt++;
   });
 
-  // 計算有效應到人數（扣除第7節資優免出席人數）
+  // 計算有效應到人數（扣除第7節資優免出席與第8節未上輔導課人數）
   const p7EffectiveTotal = total - p7Exempt;
+  const p8EffectiveTotal = total - p8Exempt;
   const p7Rate = p7EffectiveTotal > 0 ? Math.round((p7Present / p7EffectiveTotal) * 100) : 100;
-  const p8Rate = total > 0 ? Math.round((p8Present / total) * 100) : 100;
+  const p8Rate = p8EffectiveTotal > 0 ? Math.round((p8Present / p8EffectiveTotal) * 100) : 100;
 
   document.getElementById('stat-total-students').textContent = total;
   document.getElementById('stat-p7-present').textContent = p7Present;
@@ -1739,10 +1834,21 @@ function triggerPrint() {
 
   if (printTableBody) {
     printTableBody.innerHTML = club.students.map((s, idx) => {
-      const att = s.attendance[currentDate] || { p7: s.isGifted ? '免' : 'O', p8: 'O', note: s.isGifted ? '資優鑑定生不用上第7節，不用出席' : '' };
+      const att = s.attendance[currentDate] || {
+        p7: s.isGifted ? '免' : 'O',
+        p8: s.noPeriod8 ? '/' : 'O',
+        note: s.isGifted
+          ? (s.noPeriod8 ? '資優鑑定生不用上第7節，不用出席；未上第8節輔導課' : '資優鑑定生不用上第7節，不用出席')
+          : (s.noPeriod8 ? '未上第8節輔導課' : '')
+      };
       let printName = s.name;
       if (s.role) printName += ` <span style="font-size: 8pt;">(${s.role})</span>`;
       if (s.isGifted) printName += ` <span style="font-size: 8pt; color: #7e22ce;">[資優生·免7節]</span>`;
+      if (s.noPeriod8) printName += ` <span style="font-size: 8pt; color: #475569;">[未上第8節]</span>`;
+      const p8Val = att.p8 || (s.noPeriod8 ? '/' : 'O');
+      const p8Style = p8Val === '/'
+        ? 'background: linear-gradient(to top right, transparent calc(50% - 0.8px), #334155, transparent calc(50% + 0.8px)); font-size: 11pt; font-weight: bold; color: #475569;'
+        : 'font-size: 13pt; font-weight: bold;';
 
       return `
         <tr>
@@ -1754,7 +1860,7 @@ function triggerPrint() {
           </td>
           <td>${s.gender}</td>
           <td style="font-size: 13pt; font-weight: bold;">${att.p7 || 'O'}</td>
-          <td style="font-size: 13pt; font-weight: bold;">${att.p8 || 'O'}</td>
+          <td style="${p8Style}">${p8Val}</td>
           <td style="text-align: left; padding-left: 6px; font-size: 8.5pt;">${att.note || ''}</td>
         </tr>
       `;
@@ -2929,7 +3035,7 @@ function renderStudentDirectory() {
   tableBody.innerHTML = filtered.map((item, idx) => {
     const s = item.student;
     const c = item.club;
-    const att = s.attendance && s.attendance[currentDate] ? s.attendance[currentDate] : { p7: s.isGifted ? '免' : 'O', p8: 'O' };
+    const att = s.attendance && s.attendance[currentDate] ? s.attendance[currentDate] : { p7: s.isGifted ? '免' : 'O', p8: s.noPeriod8 ? '/' : 'O' };
 
     let p7Badge = att.p7 === 'X' 
       ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300">7節: 缺席</span>'
@@ -2939,7 +3045,9 @@ function renderStudentDirectory() {
 
     let p8Badge = att.p8 === 'X'
       ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300">8節: 缺席</span>'
-      : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">8節: 出席</span>';
+      : ((att.p8 === '/' || s.noPeriod8)
+        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700 border border-slate-300">8節: / (未上)</span>'
+        : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">8節: 出席</span>');
 
     let genderBadge = s.gender === '男' 
       ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-100 text-blue-700 font-bold">男</span>'
@@ -2951,6 +3059,9 @@ function renderStudentDirectory() {
     }
     if (s.isGifted) {
       extraBadges += `<span class="px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-800 font-bold border border-purple-300" title="資優鑑定生·第7節免出席">資優生</span>`;
+    }
+    if (s.noPeriod8) {
+      extraBadges += `<span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-200 text-slate-700 font-bold border border-slate-300" title="未參加第8節輔導課">未上第8節</span>`;
     }
 
     return `

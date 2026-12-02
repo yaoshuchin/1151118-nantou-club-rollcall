@@ -180,6 +180,7 @@ for sname in target_sheets:
             'gender': gender_str,
             'role': role,
             'isGifted': is_gifted,
+            'noPeriod8': False,
             'specialTag': special_tag,
             'attendance': init_attendance
         })
@@ -282,6 +283,7 @@ if pickle_club:
             'gender': '女',
             'role': '',
             'isGifted': False,
+            'noPeriod8': False,
             'specialTag': '',
             'attendance': init_att
         })
@@ -315,6 +317,45 @@ if harm_club:
             s['name'] = '彭奕璇'
     resort_club(harm_club)
     print("  [12/02異動] 口琴社：更正 彭翊菲、303-12 彭奕璇，移出 309-7 張以寗")
+
+# 同步更正 國樂團(集訓/校隊) 內的 彭奕菲 -> 彭翊菲
+orch_band_club = next((c for c in clubs if c['id'] == 'orch_band'), None)
+if orch_band_club:
+    for s in orch_band_club['students']:
+        if s['name'] == '彭奕菲' and s['class'] in ['203', '803']:
+            s['name'] = '彭翊菲'
+
+# 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推）
+wb_tutor = openpyxl.load_workbook('115投中一二年級輔導課名單.xlsx', data_only=True)
+ws_tutor = wb_tutor['一二年級總表']
+tutor_keys = set()
+for r in range(2, ws_tutor.max_row + 1):
+    t_cls = str(ws_tutor.cell(r, 2).value or '').strip()
+    t_name = str(ws_tutor.cell(r, 6).value or '').strip()
+    if t_cls and t_name:
+        tutor_keys.add((t_cls, t_name))
+
+no_p8_count = 0
+for c in clubs:
+    for s in c['students']:
+        cls_s = str(s['class']).strip()
+        if cls_s and cls_s[0] in ['1', '2', '7', '8']:
+            norm_cls = ('7' + cls_s[1:]) if cls_s[0] == '1' else (('8' + cls_s[1:]) if cls_s[0] == '2' else cls_s)
+            if (norm_cls, s['name'].strip()) not in tutor_keys:
+                s['noPeriod8'] = True
+                no_p8_count += 1
+                if s.get('isGifted'):
+                    s['specialTag'] = '資優生(第7節免出席) / 第8節未上'
+                else:
+                    s['specialTag'] = '第8節未上(無輔導課)'
+                for d_str, att in s['attendance'].items():
+                    att['p8'] = '/'
+                    if s.get('isGifted'):
+                        att['note'] = '資優鑑定生不用上第7節，不用出席；未上第8節輔導課'
+                    elif not att.get('note'):
+                        att['note'] = '未上第8節輔導課'
+
+print(f"  [第8節輔導課註記] 共標記 {no_p8_count} 筆未上第8節學生（第8節設為 '/' 斜線）")
 
 output_data = {
     'school': '南投縣立南投國民中學',
