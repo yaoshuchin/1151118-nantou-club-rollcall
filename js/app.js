@@ -12,8 +12,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v4 確保轉社更正 (104班4號 陳意涵 移轉至國樂社、程式設計社重新遞增排序，新增全校社團查詢分頁)
-const STORAGE_KEY = 'nantou_clubs_database_115_v4';
+// 更新至 v5 確保 2026-12-02 社團名單異動（匹克球社、自媒體創意社、拔河社、口琴社），並完整保留既有出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v5';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -120,9 +120,11 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v3, v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v4, v3, v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v3') || localStorage.getItem('nantou_clubs_database_115_v2');
+      saved = localStorage.getItem('nantou_clubs_database_115_v4')
+        || localStorage.getItem('nantou_clubs_database_115_v3')
+        || localStorage.getItem('nantou_clubs_database_115_v2');
     }
 
     if (saved) {
@@ -187,8 +189,8 @@ function removeTransferredStudents() {
 
 /**
  * 處理學生社團轉社與姓名更正：
- * 1. 程式設計社 104班4號 陳意蟬 更正為 陳意涵
- * 2. 陳意涵 從 程式設計社 轉移至 國樂社
+ * 1. 程式設計社 104班4號 陳意蟬/陳意涵 更正為 陳意函
+ * 2. 陳意函 從 程式設計社 轉移至 國樂社
  * 3. 程式設計社 與 國樂社 依 (年級、班級、座號) 重新遞增排序並重新賦予序號 num 1..N
  */
 function applyClubTransferAndCorrections() {
@@ -197,33 +199,33 @@ function applyClubTransferAndCorrections() {
   const progClub = appData.clubs.find(c => c.id === 'prog');
   const orchClub = appData.clubs.find(c => c.id === 'chinese_orch');
 
-  // 1. 全域檢查更正姓名：陳意蟬 -> 陳意涵
+  // 1. 全域檢查更正姓名：陳意蟬 / 陳意涵 -> 陳意函
   appData.clubs.forEach(club => {
     club.students.forEach(s => {
-      if (s.name === '陳意蟬') {
-        s.name = '陳意涵';
+      if (s.name === '陳意蟬' || s.name === '陳意涵') {
+        s.name = '陳意函';
       }
     });
   });
 
-  // 2. 轉移 陳意涵 至 國樂社
+  // 2. 轉移 陳意函 至 國樂社
   let targetStudent = null;
 
   if (progClub) {
     const idx = progClub.students.findIndex(s => 
-      (s.name === '陳意涵' || s.name === '陳意蟬') && 
+      (s.name === '陳意函' || s.name === '陳意涵' || s.name === '陳意蟬') && 
       (s.class === '704' || s.class === '104') && 
       String(s.seat) === '4'
     );
     if (idx !== -1) {
       targetStudent = progClub.students.splice(idx, 1)[0];
-      targetStudent.name = '陳意涵';
+      targetStudent.name = '陳意函';
     }
   }
 
   if (orchClub) {
     const exists = orchClub.students.some(s => 
-      (s.name === '陳意涵' || s.name === '陳意蟬') && 
+      (s.name === '陳意函' || s.name === '陳意涵' || s.name === '陳意蟬') && 
       (s.class === '704' || s.class === '104') && 
       String(s.seat) === '4'
     );
@@ -235,7 +237,7 @@ function applyClubTransferAndCorrections() {
           num: 0,
           class: '704',
           seat: '4',
-          name: '陳意涵',
+          name: '陳意函',
           gender: '女',
           role: '',
           isGifted: false,
@@ -274,6 +276,82 @@ function applyClubTransferAndCorrections() {
     orchClub.students.sort(sortStudentFn);
     orchClub.students.forEach((s, i) => { s.num = i + 1; });
     orchClub.studentCount = orchClub.students.length;
+  }
+
+  // 3. 2026-12-02 社團名單異動（保留原有出缺席紀錄）
+  const resortClub = (club) => {
+    if (!club) return;
+    club.students.sort(sortStudentFn);
+    club.students.forEach((s, i) => { s.num = i + 1; });
+    club.studentCount = club.students.length;
+  };
+
+  const popStudent = (club, name, classes, seat) => {
+    if (!club) return null;
+    const idx = club.students.findIndex(s =>
+      s.name === name &&
+      (!classes || classes.includes(s.class)) &&
+      (seat === undefined || String(s.seat) === String(seat))
+    );
+    return idx !== -1 ? club.students.splice(idx, 1)[0] : null;
+  };
+
+  const pickleClub = appData.clubs.find(c => c.id === 'pickleball');
+  const mediaClub = appData.clubs.find(c => c.id === 'media');
+  const tugClub = appData.clubs.find(c => c.id === 'tugofwar');
+  const harmClub = appData.clubs.find(c => c.id === 'harmonica');
+
+  let linQisheng = null;
+  if (pickleClub) {
+    popStudent(pickleClub, '張俊帆', ['804', '204'], '19');
+    linQisheng = popStudent(pickleClub, '林祺勝', ['805', '205'], '29');
+    const hasGao = pickleClub.students.some(s => s.name === '高彩綾' && (s.class === '802' || s.class === '202'));
+    if (!hasGao) {
+      const initAtt = {};
+      const baseDates = (appData.tuesdayDates || []).slice(0, 5);
+      baseDates.forEach(d => { initAtt[d] = { p7: 'O', p8: 'O', note: '' }; });
+      pickleClub.students.push({
+        num: 0,
+        class: '802',
+        seat: '26',
+        name: '高彩綾',
+        gender: '女',
+        role: '',
+        isGifted: false,
+        specialTag: '',
+        attendance: initAtt
+      });
+    }
+    resortClub(pickleClub);
+  }
+
+  let shenFangyu = null;
+  if (mediaClub) {
+    shenFangyu = popStudent(mediaClub, '沈芳愉', ['803', '203'], '29');
+    resortClub(mediaClub);
+  }
+
+  if (tugClub) {
+    if (shenFangyu && !tugClub.students.some(s => s.name === '沈芳愉')) {
+      tugClub.students.push(shenFangyu);
+    }
+    if (linQisheng && !tugClub.students.some(s => s.name === '林祺勝')) {
+      tugClub.students.push(linQisheng);
+    }
+    resortClub(tugClub);
+  }
+
+  if (harmClub) {
+    popStudent(harmClub, '張以寗', ['309', '909'], '7');
+    harmClub.students.forEach(s => {
+      if (s.name === '彭奕菲' && (s.class === '203' || s.class === '803') && String(s.seat) === '12') {
+        s.name = '彭翊菲';
+      } else if (s.name === '彭交璇' && (s.class === '303' || s.class === '903')) {
+        s.seat = '12';
+        s.name = '彭奕璇';
+      }
+    });
+    resortClub(harmClub);
   }
 }
 

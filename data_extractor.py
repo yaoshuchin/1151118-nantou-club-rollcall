@@ -218,7 +218,7 @@ def student_sort_key(s):
     return (g, c, st)
 
 # 處理學生異動：
-# 104班4號陳意蟬 改為 104班4號陳意涵，並自 程式設計社 移至 國樂社
+# 104班4號陳意蟬/陳意涵 改為 104班4號陳意函，並自 程式設計社 移至 國樂社
 prog_club = next((c for c in clubs if c['id'] == 'prog'), None)
 orch_club = next((c for c in clubs if c['id'] == 'chinese_orch'), None)
 
@@ -226,9 +226,9 @@ if prog_club and orch_club:
     chen = None
     new_prog_students = []
     for s in prog_club['students']:
-        if s['name'] in ['陳意蟬', '陳意涵'] and s['class'] in ['704', '104'] and str(s['seat']) == '4':
+        if s['name'] in ['陳意蟬', '陳意涵', '陳意函'] and s['class'] in ['704', '104'] and str(s['seat']) == '4':
             chen = s
-            chen['name'] = '陳意涵'
+            chen['name'] = '陳意函'
         else:
             new_prog_students.append(s)
     prog_club['students'] = new_prog_students
@@ -243,13 +243,84 @@ if prog_club and orch_club:
         orch_club['studentCount'] = len(orch_club['students'])
         for idx, s in enumerate(orch_club['students']):
             s['num'] = idx + 1
-        print("  [學生移社] 704班4號 陳意涵 已自程式設計社移轉至國樂社，兩社已依年、班、座號重新排序！")
+        print("  [學生移社] 704班4號 陳意函 已自程式設計社移轉至國樂社，兩社已依年、班、座號重新排序！")
+
+# 2026-12-02 社團與名單異動處理（排除 1202.xlsx 群組誤覆寫異常，僅套用確認異動）
+def resort_club(club):
+    club['students'].sort(key=student_sort_key)
+    club['studentCount'] = len(club['students'])
+    for idx, s in enumerate(club['students']):
+        s['num'] = idx + 1
+
+def pop_student(club, name, cls_candidates=None, seat=None):
+    for idx, s in enumerate(club['students']):
+        if s['name'] == name:
+            if cls_candidates and s['class'] not in cls_candidates:
+                continue
+            if seat is not None and str(s['seat']) != str(seat):
+                continue
+            return club['students'].pop(idx)
+    return None
+
+pickle_club = next((c for c in clubs if c['id'] == 'pickleball'), None)
+media_club = next((c for c in clubs if c['id'] == 'media'), None)
+tug_club = next((c for c in clubs if c['id'] == 'tugofwar'), None)
+harm_club = next((c for c in clubs if c['id'] == 'harmonica'), None)
+
+# 1. 匹克球社：移出 張俊帆(804-19)、林祺勝(805-29)；新增 高彩綾(802-26)
+lin_qisheng = None
+if pickle_club:
+    pop_student(pickle_club, '張俊帆', ['804', '204'], '19')
+    lin_qisheng = pop_student(pickle_club, '林祺勝', ['805', '205'], '29')
+    if not any(s['name'] == '高彩綾' and s['class'] in ['802', '202'] for s in pickle_club['students']):
+        init_att = {d: {'p7': 'O', 'p8': 'O', 'note': ''} for d in tuesday_dates[:5]}
+        pickle_club['students'].append({
+            'num': 0,
+            'class': '802',
+            'seat': '26',
+            'name': '高彩綾',
+            'gender': '女',
+            'role': '',
+            'isGifted': False,
+            'specialTag': '',
+            'attendance': init_att
+        })
+    resort_club(pickle_club)
+    print("  [12/02異動] 匹克球社：移出 張俊帆、林祺勝，新增 802班26號 高彩綾")
+
+# 2. 自媒體創意社：移出 沈芳愉(803-29)
+shen_fangyu = None
+if media_club:
+    shen_fangyu = pop_student(media_club, '沈芳愉', ['803', '203'], '29')
+    resort_club(media_club)
+    print("  [12/02異動] 自媒體創意社：移出 803班29號 沈芳愉")
+
+# 3. 拔河社：轉入 沈芳愉(803-29)、林祺勝(805-29)
+if tug_club:
+    if shen_fangyu and not any(s['name'] == '沈芳愉' for s in tug_club['students']):
+        tug_club['students'].append(shen_fangyu)
+    if lin_qisheng and not any(s['name'] == '林祺勝' for s in tug_club['students']):
+        tug_club['students'].append(lin_qisheng)
+    resort_club(tug_club)
+    print("  [12/02異動] 拔河社：轉入 803班29號 沈芳愉、805班29號 林祺勝")
+
+# 4. 口琴社：彭奕菲->彭翊菲、303-23彭交璇->303-12彭奕璇、移出 張以寗(309-7)
+if harm_club:
+    pop_student(harm_club, '張以寗', ['309', '909'], '7')
+    for s in harm_club['students']:
+        if s['name'] == '彭奕菲' and s['class'] in ['203', '803'] and str(s['seat']) == '12':
+            s['name'] = '彭翊菲'
+        elif s['name'] == '彭交璇' and s['class'] in ['303', '903']:
+            s['seat'] = '12'
+            s['name'] = '彭奕璇'
+    resort_club(harm_club)
+    print("  [12/02異動] 口琴社：更正 彭翊菲、303-12 彭奕璇，移出 309-7 張以寗")
 
 output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
     'semester': '第一學期',
-    'updatedAt': '2026-11-27',
+    'updatedAt': '2026-12-02',
     'tuesdayDates': tuesday_dates,
     'clubs': clubs
 }
