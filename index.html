@@ -754,7 +754,7 @@
             </div>
           </button>
 
-          <!-- 2. 匯出全校 13 社 Excel -->
+          <!-- 2. 匯出全校全部資料 Excel -->
           <button 
             type="button" 
             onclick="exportAllClubsWorkbook()" 
@@ -764,38 +764,38 @@
               <i class="fa-solid fa-book"></i>
             </div>
             <div>
-              <div class="font-bold text-slate-800 text-sm mb-0.5">匯出全校社團活頁簿</div>
-              <div class="text-xs text-slate-500">13 社團完整整合版 Excel</div>
+              <div class="font-bold text-slate-800 text-sm mb-0.5">匯出全部資料 Excel</div>
+              <div class="text-xs text-slate-500">13社團完整明細＋缺席總表</div>
             </div>
           </button>
 
-          <!-- 3. 本週缺席名單 (Excel/CSV/列印) -->
+          <!-- 3. 單獨匯出缺席資料 Excel -->
           <button 
             type="button" 
-            onclick="openAbsenteeModal('weekly')" 
+            onclick="exportAllAbsencesStandaloneExcel()" 
             class="p-4 rounded-xl border border-rose-200 hover:border-rose-400 hover:bg-rose-50/50 text-left transition flex items-start gap-3 group bg-rose-50/20"
           >
             <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">
-              <i class="fa-solid fa-calendar-xmark"></i>
+              <i class="fa-solid fa-file-circle-xmark"></i>
             </div>
             <div>
-              <div class="font-bold text-rose-950 text-sm mb-0.5">本週缺席名單</div>
-              <div class="text-xs text-rose-600">匯出/列印當週缺席清冊</div>
+              <div class="font-bold text-rose-950 text-sm mb-0.5">單獨匯出缺席資料</div>
+              <div class="text-xs text-rose-600">獨立匯出全校缺席 Excel</div>
             </div>
           </button>
 
-          <!-- 4. 全學期累計缺席總表 (Excel/CSV/列印) -->
+          <!-- 4. 檢索缺席資料 (本週 / 全期) -->
           <button 
             type="button" 
             onclick="openAbsenteeModal('semester')" 
             class="p-4 rounded-xl border border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-left transition flex items-start gap-3 group bg-indigo-50/20"
           >
             <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">
-              <i class="fa-solid fa-chart-pie"></i>
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
             </div>
             <div>
-              <div class="font-bold text-indigo-950 text-sm mb-0.5">全期缺席總表</div>
-              <div class="text-xs text-indigo-600">統整記錄跨週缺席清單</div>
+              <div class="font-bold text-indigo-950 text-sm mb-0.5">檢索出缺席資料</div>
+              <div class="text-xs text-indigo-600">依姓名/年班/社團檢索缺席</div>
             </div>
           </button>
 
@@ -1258,6 +1258,45 @@
           </button>
         </div>
 
+      </div>
+
+      <!-- Search & Filter Bar for Absentee Data -->
+      <div class="px-3 sm:px-4 py-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center gap-2 shrink-0">
+        <div class="relative flex-1 min-w-[200px]">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input
+            type="text"
+            id="modal-absent-search"
+            oninput="renderAbsenteeModalContent()"
+            placeholder="檢索缺席學生姓名或年班座號 (如 70102、80410、全薇甯)..."
+            class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium focus:border-rose-400 focus:ring-1 focus:ring-rose-400 outline-none"
+          />
+        </div>
+        <select
+          id="modal-absent-club"
+          onchange="renderAbsenteeModalContent()"
+          class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-700 outline-none cursor-pointer"
+        >
+          <option value="ALL">全部社團</option>
+        </select>
+        <select
+          id="modal-absent-grade"
+          onchange="renderAbsenteeModalContent()"
+          class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-700 outline-none cursor-pointer"
+        >
+          <option value="ALL">全部年級</option>
+          <option value="7">七年級 (國一)</option>
+          <option value="8">八年級 (國二)</option>
+          <option value="9">九年級 (國三)</option>
+        </select>
+        <button
+          type="button"
+          onclick="resetAbsenteeFilters()"
+          class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition"
+          title="清除檢索條件"
+        >
+          <i class="fa-solid fa-rotate-left"></i> 清除
+        </button>
       </div>
 
       <!-- Modal Body (Table Container) -->

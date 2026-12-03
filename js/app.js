@@ -1,7 +1,6 @@
 /**
  * 南投縣立南投國民中學 115學年度 社團點名系統
  * 核心應用程式邏輯 (app.js)
- * 密碼管制：nato
  * 活動時段：固定每週二 第7節與第8節
  * 點名分類：出席 (O) 與 缺席 (X)
  * 特殊註記：201陳揚宗、204陳紅妘 為資優鑑定生不用上第7節，第7節免出席
@@ -12,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v7 確保 2026-12-03 更新有/沒上第8節學生名單（陳紅妘、廖豈芳、詹瑜彤、曹祥珉改回有上第8節），並保留既有出缺席紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v7';
+// 更新至 v8 同步 1151202 社團缺席名單 (32筆)、新增缺席檢索與獨立匯出缺席/全部資料功能
+const STORAGE_KEY = 'nantou_clubs_database_115_v8';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -100,7 +99,7 @@ function verifyPassword() {
     void cardEl.offsetWidth; // trigger reflow
     cardEl.classList.add('shake');
     if (errorEl) {
-      errorEl.textContent = '❌ 通行密碼不正確，請重新輸入！(提示: nato)';
+      errorEl.textContent = '❌ 通行密碼不正確，請向管理員或承辦人員洽詢密碼。';
       errorEl.classList.remove('hidden');
     }
     pwdInput.value = '';
@@ -122,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v6, v5, v4, v3, v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v7, v6, v5, v4, v3, v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v6')
+      saved = localStorage.getItem('nantou_clubs_database_115_v7')
+        || localStorage.getItem('nantou_clubs_database_115_v6')
         || localStorage.getItem('nantou_clubs_database_115_v5')
         || localStorage.getItem('nantou_clubs_database_115_v4')
         || localStorage.getItem('nantou_clubs_database_115_v3')
@@ -137,6 +137,7 @@ function loadData() {
       applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
+      syncInitialAbsences();
       saveData();
     } else if (typeof INITIAL_CLUBS_DATA !== 'undefined') {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
@@ -144,6 +145,7 @@ function loadData() {
       applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
+      syncInitialAbsences();
       saveData();
     } else {
       console.error('No initial data available');
@@ -156,6 +158,7 @@ function loadData() {
       applyClubTransferAndCorrections();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
+      syncInitialAbsences();
     }
   }
 
@@ -468,6 +471,75 @@ function ensureNoPeriod8Annotations() {
       }
     });
   });
+}
+
+/**
+ * 同步 D:\antigravity\1151202投中第8節\社團缺席名單.xlsx 之 32 筆缺席紀錄（以年、班、座號、姓名為索引）
+ */
+function syncInitialAbsences() {
+  if (!appData || !appData.clubs || appData.absentSynced_1202) return;
+
+  const records = [
+    ['701', '2', '全薇甯', '2026-11-17', 'X', 'X'],
+    ['701', '2', '全薇甯', '2026-11-24', 'X', 'X'],
+    ['702', '11', '藍禹晴', '2026-11-10', 'X', 'X'],
+    ['702', '11', '藍禹晴', '2026-11-17', 'X', 'X'],
+    ['703', '6', '高渼晴', '2026-11-10', 'X', 'X'],
+    ['703', '7', '張瑀希', '2026-11-17', 'X', 'X'],
+    ['705', '8', '詹雨璇', '2026-11-17', 'X', 'X'],
+    ['705', '15', '吳士朋', '2026-11-24', 'X', 'X'],
+    ['705', '17', '林廷彥', '2026-11-24', 'X', 'X'],
+    ['705', '22', '黃子恩', '2026-11-10', 'X', 'X'],
+    ['801', '12', '賴姿璇', '2026-11-17', 'X', 'X'],
+    ['801', '12', '賴姿璇', '2026-11-24', 'X', 'X'],
+    ['801', '17', '林辰諼', '2026-11-10', 'X', 'X'],
+    ['801', '23', '陳揚宗', '2026-11-10', '免', 'X'],
+    ['801', '23', '陳揚宗', '2026-11-17', '免', 'X'],
+    ['801', '23', '陳揚宗', '2026-11-24', '免', 'X'],
+    ['802', '3', '林雨霏', '2026-11-17', 'X', 'X'],
+    ['802', '26', '簡伯宸', '2026-11-10', 'X', 'X'],
+    ['802', '26', '簡伯宸', '2026-11-24', 'X', 'X'],
+    ['803', '4', '余妍彤', '2026-11-17', 'X', 'X'],
+    ['803', '5', '吳予恩', '2026-11-10', 'X', 'X'],
+    ['803', '20', '許翃綸', '2026-11-24', 'X', 'X'],
+    ['803', '23', '陳宥熙', '2026-11-17', 'X', 'X'],
+    ['803', '29', '沈芳愉', '2026-11-17', 'X', 'X'],
+    ['804', '10', '陳紅妘', '2026-11-10', '免', 'X'],
+    ['804', '10', '陳紅妘', '2026-11-17', '免', 'X'],
+    ['804', '10', '陳紅妘', '2026-11-24', '免', 'X'],
+    ['805', '2', '林亭如', '2026-11-24', 'X', 'X'],
+    ['805', '11', '黃羽薇', '2026-11-10', 'X', 'X'],
+    ['805', '11', '黃羽薇', '2026-11-17', 'X', 'X'],
+    ['805', '19', '林彥竹', '2026-11-10', 'X', 'X'],
+    ['805', '28', '嚴黃諭', '2026-11-10', 'X', 'X']
+  ];
+
+  const indexMap = new Map();
+  appData.clubs.forEach(club => {
+    club.students.forEach(s => {
+      const cls = String(s.class || '').trim();
+      const seat = String(parseInt(s.seat, 10) || s.seat || '').trim();
+      const name = String(s.name || '').trim();
+      indexMap.set(`${cls}_${seat}_${name}`, s);
+    });
+  });
+
+  records.forEach(([cls, seat, name, dateStr, p7, p8]) => {
+    const s = indexMap.get(`${cls}_${seat}_${name}`);
+    if (!s) return;
+    if (!s.attendance) s.attendance = {};
+    if (!s.attendance[dateStr]) {
+      s.attendance[dateStr] = {
+        p7: s.isGifted ? '免' : 'O',
+        p8: s.noPeriod8 ? '/' : 'O',
+        note: s.isGifted ? '資優鑑定生不用上第7節，不用出席' : ''
+      };
+    }
+    s.attendance[dateStr].p7 = s.isGifted ? '免' : p7;
+    s.attendance[dateStr].p8 = s.noPeriod8 ? '/' : p8;
+  });
+
+  appData.absentSynced_1202 = true;
 }
 
 function saveData() {
@@ -1695,9 +1767,110 @@ function exportAllClubsWorkbook() {
     XLSX.utils.book_append_sheet(wb, ws, cleanName);
   });
 
-  const fileName = `南投國中115學年度_各社團點名簿_全校完整版_${currentDate}.xlsx`;
+  // 附加全校缺席明細總表
+  const absList = getAllSemesterAbsentList();
+  const absRows = [
+    ['南投縣立南投國民中學 115學年度 第一學期 全校社團缺席明細總表'],
+    [`匯出時間: ${new Date().toLocaleString()}  累計缺席人次: ${absList.length}`],
+    ['項次', '活動日期', '社團名稱', '班級', '座號', '學生姓名', '性別', '第7節', '第8節', '缺席說明', '個人累計次數', '備註']
+  ];
+  absList.forEach((item, idx) => {
+    const s = item.student;
+    const desc = (item.p7 === 'X' && item.p8 === 'X')
+      ? '第7、8節缺席'
+      : (item.p7 === 'X' ? '第7節缺席' : '第8節缺席');
+    absRows.push([
+      idx + 1, item.date, item.clubName, s.class, s.seat, s.name, s.gender || '',
+      item.p7, item.p8, desc, item.cumulativeCount, item.note || ''
+    ]);
+  });
+  const wsAbs = XLSX.utils.aoa_to_sheet(absRows);
+  XLSX.utils.book_append_sheet(wb, wsAbs, '全校缺席明細總表');
+
+  const fileName = `南投國中115學年度_各社團點名簿_全校全部資料_${currentDate}.xlsx`;
   XLSX.writeFile(wb, fileName);
-  showToast(`📥 已成功匯出全校 13 個社團完整 Excel 活頁簿！`, 'success');
+  showToast(`📥 已成功匯出全校 13 社團與缺席總表全部資料 Excel！`, 'success');
+}
+
+/**
+ * 單獨匯出全校缺席資料 Excel（含明細表與個人累計統計表）
+ */
+function exportAllAbsencesStandaloneExcel() {
+  if (!appData || !appData.clubs || typeof XLSX === 'undefined') {
+    showToast('⚠️ SheetJS 程式庫尚未載入完成！', 'error');
+    return;
+  }
+
+  const list = getAllSemesterAbsentList();
+  const wb = XLSX.utils.book_new();
+
+  // 工作表 1: 社團缺席名單
+  const rows = [
+    ['南投縣立南投國民中學 115學年度 第一學期 社團缺席名單（單獨匯出）'],
+    [`匯出時間: ${new Date().toLocaleString()}  累計缺席筆數: ${list.length} 筆`],
+    ['項次', '年級', '班別', '班級', '座號', '姓名', '社團名稱', '活動日期', '第7節', '第8節', '出缺席說明', '違規/備註']
+  ];
+  list.forEach((item, idx) => {
+    const s = item.student;
+    const cls = String(s.class || '');
+    const grade = cls.length === 3 ? cls[0] : '';
+    const cls2 = cls.length === 3 ? cls.slice(1) : cls;
+    const desc = (item.p7 === 'X' && item.p8 === 'X')
+      ? '第7、8節缺席'
+      : (item.p7 === 'X' ? '第7節缺席' : '第8節缺席');
+    rows.push([
+      idx + 1,
+      grade,
+      cls2,
+      cls,
+      s.seat,
+      s.name + (s.isGifted ? '[資優生]' : ''),
+      item.clubName,
+      item.date,
+      item.p7,
+      item.p8,
+      desc,
+      item.note || ''
+    ]);
+  });
+  const ws1 = XLSX.utils.aoa_to_sheet(rows);
+  ws1['!cols'] = [
+    { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 8 }, { wch: 6 },
+    { wch: 16 }, { wch: 16 }, { wch: 12 }, { wch: 8 }, { wch: 8 }, { wch: 14 }, { wch: 30 }
+  ];
+  XLSX.utils.book_append_sheet(wb, ws1, '社團缺席名單');
+
+  // 工作表 2: 個人累計缺席統計
+  const summaryMap = new Map();
+  list.forEach(item => {
+    const s = item.student;
+    const key = `${s.class}_${s.seat}_${s.name}`;
+    if (!summaryMap.has(key)) {
+      summaryMap.set(key, {
+        class: s.class, seat: s.seat, name: s.name,
+        clubName: item.clubName, count: 0, dates: []
+      });
+    }
+    const rec = summaryMap.get(key);
+    rec.count += 1;
+    rec.dates.push(`${formatShortRoc(item.date)}(${item.p7}/${item.p8})`);
+  });
+  const sumRows = [
+    ['個人累計缺席次數統計表'],
+    ['項次', '班級', '座號', '姓名', '社團名稱', '累計缺席週次', '缺席日期與節次明細']
+  ];
+  Array.from(summaryMap.values())
+    .sort((a, b) => b.count - a.count)
+    .forEach((rec, idx) => {
+      sumRows.push([idx + 1, rec.class, rec.seat, rec.name, rec.clubName, rec.count, rec.dates.join('、')]);
+    });
+  const ws2 = XLSX.utils.aoa_to_sheet(sumRows);
+  ws2['!cols'] = [{ wch: 6 }, { wch: 8 }, { wch: 6 }, { wch: 14 }, { wch: 16 }, { wch: 14 }, { wch: 45 }];
+  XLSX.utils.book_append_sheet(wb, ws2, '個人累計統計');
+
+  const fileName = `南投國中115社團缺席名單_單獨匯出_${new Date().toISOString().slice(0, 10)}.xlsx`;
+  XLSX.writeFile(wb, fileName);
+  showToast(`📥 已單獨匯出全校缺席資料 Excel（共 ${list.length} 筆）！`, 'success');
 }
 
 function buildClubWorksheet(club) {
@@ -2313,9 +2486,59 @@ function openAbsenteeModal(type = 'weekly') {
     }).join('');
   }
 
+  const clubSelect = document.getElementById('modal-absent-club');
+  if (clubSelect && appData && appData.clubs) {
+    const prevVal = clubSelect.value || 'ALL';
+    clubSelect.innerHTML = '<option value="ALL">全部社團</option>' +
+      appData.clubs.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    clubSelect.value = prevVal;
+  }
+
   updateAbsenteeModalTabsVisuals();
   renderAbsenteeModalContent();
   modal.classList.remove('hidden');
+}
+
+function resetAbsenteeFilters() {
+  const searchEl = document.getElementById('modal-absent-search');
+  const clubEl = document.getElementById('modal-absent-club');
+  const gradeEl = document.getElementById('modal-absent-grade');
+  if (searchEl) searchEl.value = '';
+  if (clubEl) clubEl.value = 'ALL';
+  if (gradeEl) gradeEl.value = 'ALL';
+  renderAbsenteeModalContent();
+}
+
+function filterAbsenteeList(rawList) {
+  const q = (document.getElementById('modal-absent-search')?.value || '').trim().toLowerCase();
+  const clubFilter = document.getElementById('modal-absent-club')?.value || 'ALL';
+  const gradeFilter = document.getElementById('modal-absent-grade')?.value || 'ALL';
+
+  return rawList.filter(item => {
+    const s = item.student;
+    if (clubFilter !== 'ALL' && item.clubId !== clubFilter) return false;
+    if (gradeFilter !== 'ALL') {
+      const clsStr = String(s.class || '');
+      const g = clsStr[0];
+      const normG = g === '1' ? '7' : (g === '2' ? '8' : (g === '3' ? '9' : g));
+      if (normG !== gradeFilter) return false;
+    }
+    if (q) {
+      const seatPad = String(s.seat || '').padStart(2, '0');
+      const code5 = `${s.class}${seatPad}`;
+      const clsStr = String(s.class || '');
+      const altCls = clsStr[0] === '7' ? '1' + clsStr.slice(1) : (clsStr[0] === '8' ? '2' + clsStr.slice(1) : (clsStr[0] === '1' ? '7' + clsStr.slice(1) : (clsStr[0] === '2' ? '8' + clsStr.slice(1) : clsStr)));
+      const altCode5 = `${altCls}${seatPad}`;
+      const match = s.name.toLowerCase().includes(q)
+        || clsStr.includes(q)
+        || code5.includes(q)
+        || altCode5.includes(q)
+        || item.clubName.toLowerCase().includes(q)
+        || (item.note && item.note.toLowerCase().includes(q));
+      if (!match) return false;
+    }
+    return true;
+  });
 }
 
 function closeAbsenteeModal() {
@@ -2432,10 +2655,12 @@ function renderAbsenteeModalContent() {
   if (currentAbsenteeTab === 'weekly') {
     const dateSelect = document.getElementById('modal-date-select');
     const targetDate = dateSelect ? dateSelect.value : currentDate;
-    const list = getWeeklyAbsentList(targetDate);
+    const rawList = getWeeklyAbsentList(targetDate);
+    const list = filterAbsenteeList(rawList);
 
     if (summaryEl) {
-      summaryEl.innerHTML = `<span class="text-rose-600 font-bold">【${formatRocDate(targetDate)}】全校共 ${list.length} 位學生缺席</span>`;
+      const filterHint = list.length !== rawList.length ? `（篩選顯示 ${list.length} / 原 ${rawList.length} 筆）` : '';
+      summaryEl.innerHTML = `<span class="text-rose-600 font-bold">【${formatRocDate(targetDate)}】全校共 ${list.length} 位學生缺席 ${filterHint}</span>`;
     }
 
     if (list.length === 0) {
@@ -2509,10 +2734,12 @@ function renderAbsenteeModalContent() {
 
   } else {
     // Semester cumulative list
-    const list = getAllSemesterAbsentList();
+    const rawList = getAllSemesterAbsentList();
+    const list = filterAbsenteeList(rawList);
 
     if (summaryEl) {
-      summaryEl.innerHTML = `<span class="text-rose-600 font-bold">115學年度 第一學期 全校累計共有 ${list.length} 人次缺席</span>`;
+      const filterHint = list.length !== rawList.length ? `（篩選顯示 ${list.length} / 原 ${rawList.length} 筆）` : '';
+      summaryEl.innerHTML = `<span class="text-rose-600 font-bold">115學年度 第一學期 全校累計共有 ${list.length} 人次缺席 ${filterHint}</span>`;
     }
 
     if (list.length === 0) {
@@ -2591,7 +2818,7 @@ function exportCurrentAbsenteeExcel() {
   if (currentAbsenteeTab === 'weekly') {
     const dateSelect = document.getElementById('modal-date-select');
     const targetDate = dateSelect ? dateSelect.value : currentDate;
-    const list = getWeeklyAbsentList(targetDate);
+    const list = filterAbsenteeList(getWeeklyAbsentList(targetDate));
 
     const rows = [
       [`南投縣立南投國民中學 115學年度 社團點名缺席名單 -【${formatRocDate(targetDate)}】`],
@@ -2636,7 +2863,7 @@ function exportCurrentAbsenteeExcel() {
     showToast(`📥 已成功匯出本週缺席 Excel：${fileName}`, 'success');
 
   } else {
-    const list = getAllSemesterAbsentList();
+    const list = filterAbsenteeList(getAllSemesterAbsentList());
 
     const rows = [
       [`南投縣立南投國民中學 115學年度 第一學期 全校社團活動全期累計缺席總名冊`],
@@ -2688,7 +2915,7 @@ function exportCurrentAbsenteeCsv() {
   if (currentAbsenteeTab === 'weekly') {
     const dateSelect = document.getElementById('modal-date-select');
     const targetDate = dateSelect ? dateSelect.value : currentDate;
-    const list = getWeeklyAbsentList(targetDate);
+    const list = filterAbsenteeList(getWeeklyAbsentList(targetDate));
 
     csv += `南投縣立南投國民中學 115學年度 社團點名每週缺席名單\n`;
     csv += `活動日期: ${targetDate},時間: 週二第7-8節,缺席總人數: ${list.length}\n`;
@@ -2724,7 +2951,7 @@ function exportCurrentAbsenteeCsv() {
     showToast('📥 已成功匯出缺席名單 CSV 檔案！', 'success');
 
   } else {
-    const list = getAllSemesterAbsentList();
+    const list = filterAbsenteeList(getAllSemesterAbsentList());
 
     csv += `南投縣立南投國民中學 115學年度 第一學期 各社團全期累計缺席總名冊\n`;
     csv += `統計範圍: 全學期週二社團活動,累計缺席人次: ${list.length}\n`;
@@ -2773,7 +3000,7 @@ function printCurrentAbsenteeList() {
   if (currentAbsenteeTab === 'weekly') {
     const dateSelect = document.getElementById('modal-date-select');
     const targetDate = dateSelect ? dateSelect.value : currentDate;
-    const list = getWeeklyAbsentList(targetDate);
+    const list = filterAbsenteeList(getWeeklyAbsentList(targetDate));
 
     printTitleEl.textContent = `南投縣立南投國民中學 115學年度 社團點名【缺席名單】統計表`;
     printClubEl.innerHTML = `
@@ -2811,7 +3038,7 @@ function printCurrentAbsenteeList() {
     }
 
   } else {
-    const list = getAllSemesterAbsentList();
+    const list = filterAbsenteeList(getAllSemesterAbsentList());
     printTitleEl.textContent = `南投縣立南投國民中學 115學年度 第一學期 全校社團【全期累計缺席總名冊】`;
     printClubEl.innerHTML = `
       <div><strong>統計範圍：</strong>115學年度第一學期 各週二社團活動</div>

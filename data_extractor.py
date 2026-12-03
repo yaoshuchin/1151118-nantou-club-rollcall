@@ -359,6 +359,55 @@ for c in clubs:
 
 print(f"  [第8節輔導課註記] 共標記 {no_p8_count} 筆未上第8節學生（第8節設為 '/' 斜線）")
 
+# 6. 同步 D:\antigravity\1151202投中第8節\社團缺席名單.xlsx 之缺席紀錄（以年班座號姓名為索引）
+import os
+absent_xlsx_path = r"D:\antigravity\1151202投中第8節\社團缺席名單.xlsx"
+if os.path.exists(absent_xlsx_path):
+    wb_abs = openpyxl.load_workbook(absent_xlsx_path, data_only=True)
+    ws_abs = wb_abs['社團缺席名單']
+    date_map = {
+        '11/10': '2026-11-10',
+        '11/17': '2026-11-17',
+        '11/24': '2026-11-24',
+        '12/1': '2026-12-01',
+    }
+    stu_idx = {}
+    for c in clubs:
+        for s in c['students']:
+            cls_k = str(s['class']).strip()
+            seat_k = str(int(s['seat'])) if str(s['seat']).isdigit() else str(s['seat']).strip()
+            stu_idx[(cls_k, seat_k, s['name'].strip())] = s
+
+    abs_synced = 0
+    for r in range(2, ws_abs.max_row + 1):
+        yr = str(ws_abs.cell(r, 1).value or '').strip()
+        cls2 = str(ws_abs.cell(r, 2).value or '').strip().zfill(2)
+        cls_k = yr + cls2
+        seat_val = ws_abs.cell(r, 3).value
+        seat_k = str(int(seat_val)) if seat_val is not None else ''
+        raw_name = str(ws_abs.cell(r, 4).value or '').strip()
+        name_k = re.sub(r'\[.*?\]', '', raw_name).strip()
+        d_raw = str(ws_abs.cell(r, 5).value or '').strip()
+        d_iso = date_map.get(d_raw)
+        p7_val = str(ws_abs.cell(r, 6).value or '').strip()
+        p8_val = str(ws_abs.cell(r, 7).value or '').strip()
+        note_val = str(ws_abs.cell(r, 9).value or '').strip()
+
+        s = stu_idx.get((cls_k, seat_k, name_k))
+        if s and d_iso:
+            if d_iso not in s['attendance']:
+                s['attendance'][d_iso] = {
+                    'p7': '免' if s.get('isGifted') else 'O',
+                    'p8': '/' if s.get('noPeriod8') else 'O',
+                    'note': '資優鑑定生不用上第7節，不用出席' if s.get('isGifted') else ''
+                }
+            s['attendance'][d_iso]['p7'] = '免' if s.get('isGifted') else p7_val
+            s['attendance'][d_iso]['p8'] = '/' if s.get('noPeriod8') else p8_val
+            if note_val:
+                s['attendance'][d_iso]['note'] = note_val
+            abs_synced += 1
+    print(f"  [缺席名單同步] 已依年班座號姓名索引同步 {abs_synced} 筆缺席紀錄！")
+
 output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
