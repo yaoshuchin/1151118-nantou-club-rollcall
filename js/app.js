@@ -12,8 +12,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v6 確保 2026-12-02 未上第8節輔導課學生註記與斜線('/')顯示，並完整保留既有出缺席紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v6';
+// 更新至 v7 確保 2026-12-03 更新有/沒上第8節學生名單（陳紅妘、廖豈芳、詹瑜彤、曹祥珉改回有上第8節），並保留既有出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v7';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -122,9 +122,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v5, v4, v3, v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v6, v5, v4, v3, v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v5')
+      saved = localStorage.getItem('nantou_clubs_database_115_v6')
+        || localStorage.getItem('nantou_clubs_database_115_v5')
         || localStorage.getItem('nantou_clubs_database_115_v4')
         || localStorage.getItem('nantou_clubs_database_115_v3')
         || localStorage.getItem('nantou_clubs_database_115_v2');
@@ -405,10 +406,10 @@ function ensureNoPeriod8Annotations() {
 
   const noPeriod8Names = new Set([
     '何苜維', '余明曄', '劉芷含', '吳冠宏', '吳詩晴', '呂宥橗', '廖冠昱', '廖宜璇',
-    '廖豈芳', '曹祥珉', '李丞閎', '李佳成', '李建智', '林以絜', '林彤諾', '林昱岑',
+    '李丞閎', '李佳成', '李建智', '林以絜', '林彤諾', '林昱岑',
     '林祺勝', '林筠軒', '楊景蓉', '沈芳愉', '簡子茜', '簡宏宇', '簡荃蓁', '胡宜容',
-    '莊予靖', '藍禹晴', '詹瑜彤', '謝亦琁', '賴姿璇', '賴宥蓁', '陳姿羽', '陳永昕',
-    '陳玟陵', '陳紅妘', '陳語瞳', '高彩綾', '黃儷綸', '黃馨蒂'
+    '莊予靖', '藍禹晴', '謝亦琁', '賴姿璇', '賴宥蓁', '陳姿羽', '陳永昕',
+    '陳玟陵', '陳語瞳', '高彩綾', '黃儷綸', '黃馨蒂'
   ]);
 
   appData.clubs.forEach(club => {
@@ -448,6 +449,22 @@ function ensureNoPeriod8Annotations() {
             }
           }
         });
+      } else if (student.noPeriod8) {
+        // 2026-12-03 修正：曾標記未上第8節但現確認有上第8節者（如 陳紅妘、廖豈芳、詹瑜彤、曹祥珉）自動還原
+        student.noPeriod8 = false;
+        student.specialTag = student.isGifted ? '資優生(第7節免出席)' : '';
+        if (student.attendance) {
+          Object.keys(student.attendance).forEach(d => {
+            if (student.attendance[d].p8 === '/') {
+              student.attendance[d].p8 = 'O';
+            }
+            if (student.attendance[d].note) {
+              student.attendance[d].note = student.attendance[d].note
+                .replace(/；?未上第8節輔導課/g, '')
+                .trim();
+            }
+          });
+        }
       }
     });
   });

@@ -325,7 +325,7 @@ if orch_band_club:
         if s['name'] == '彭奕菲' and s['class'] in ['203', '803']:
             s['name'] = '彭翊菲'
 
-# 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推）
+# 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推，並排除 12/03 確認有上第 8 節之學生）
 wb_tutor = openpyxl.load_workbook('115投中一二年級輔導課名單.xlsx', data_only=True)
 ws_tutor = wb_tutor['一二年級總表']
 tutor_keys = set()
@@ -335,13 +335,15 @@ for r in range(2, ws_tutor.max_row + 1):
     if t_cls and t_name:
         tutor_keys.add((t_cls, t_name))
 
+confirmed_has_p8 = {'陳紅妘', '廖豈芳', '詹瑜彤', '曹祥珉'}
+
 no_p8_count = 0
 for c in clubs:
     for s in c['students']:
         cls_s = str(s['class']).strip()
         if cls_s and cls_s[0] in ['1', '2', '7', '8']:
             norm_cls = ('7' + cls_s[1:]) if cls_s[0] == '1' else (('8' + cls_s[1:]) if cls_s[0] == '2' else cls_s)
-            if (norm_cls, s['name'].strip()) not in tutor_keys:
+            if (norm_cls, s['name'].strip()) not in tutor_keys and s['name'].strip() not in confirmed_has_p8:
                 s['noPeriod8'] = True
                 no_p8_count += 1
                 if s.get('isGifted'):
@@ -361,7 +363,7 @@ output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
     'semester': '第一學期',
-    'updatedAt': '2026-12-02',
+    'updatedAt': '2026-12-03',
     'tuesdayDates': tuesday_dates,
     'clubs': clubs
 }
