@@ -11,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v8 同步 1151202 社團缺席名單 (32筆)、新增缺席檢索與獨立匯出缺席/全部資料功能
-const STORAGE_KEY = 'nantou_clubs_database_115_v8';
+// 更新至 v9 整併社團（移除舊口琴社、將國樂團改為口琴社 5 人：鄭詠慧／靜思當教室），並保留所有出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v9';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -121,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v7, v6, v5, v4, v3, v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v8, v7, v6, v5, v4, v3, v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v7')
+      saved = localStorage.getItem('nantou_clubs_database_115_v8')
+        || localStorage.getItem('nantou_clubs_database_115_v7')
         || localStorage.getItem('nantou_clubs_database_115_v6')
         || localStorage.getItem('nantou_clubs_database_115_v5')
         || localStorage.getItem('nantou_clubs_database_115_v4')
@@ -135,6 +136,7 @@ function loadData() {
       appData = JSON.parse(saved);
       removeTransferredStudents();
       applyClubTransferAndCorrections();
+      applyClubStructureUpdates_1203();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -143,6 +145,7 @@ function loadData() {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
       removeTransferredStudents();
       applyClubTransferAndCorrections();
+      applyClubStructureUpdates_1203();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -156,6 +159,7 @@ function loadData() {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
       removeTransferredStudents();
       applyClubTransferAndCorrections();
+      applyClubStructureUpdates_1203();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -540,6 +544,35 @@ function syncInitialAbsences() {
   });
 
   appData.absentSynced_1202 = true;
+}
+
+/**
+ * 2026-12-03 社團整併：移除舊口琴社，將「國樂團(集訓/校隊)」改為「口琴社」(5位社員、鄭詠慧、靜思當教室)
+ */
+function applyClubStructureUpdates_1203() {
+  if (!appData || !appData.clubs) return;
+  const orchBand = appData.clubs.find(c => c.id === 'orch_band');
+  if (orchBand) {
+    appData.clubs = appData.clubs.filter(c => c.id !== 'harmonica');
+    orchBand.id = 'harmonica';
+    orchBand.name = '口琴社';
+    orchBand.teacher = '鄭詠慧';
+    orchBand.location = '靜思當教室';
+    if (appData.tuesdayDates && appData.tuesdayDates.length > 0) {
+      orchBand.activeDates = [...appData.tuesdayDates];
+    }
+    orchBand.students.forEach(s => {
+      if (s.name === '彭奕菲') s.name = '彭翊菲';
+    });
+    orchBand.studentCount = orchBand.students.length;
+  } else {
+    const harm = appData.clubs.find(c => c.id === 'harmonica');
+    if (harm) {
+      harm.name = '口琴社';
+      harm.teacher = '鄭詠慧';
+      harm.location = '靜思當教室';
+    }
+  }
 }
 
 function saveData() {
@@ -1789,7 +1822,7 @@ function exportAllClubsWorkbook() {
 
   const fileName = `南投國中115學年度_各社團點名簿_全校全部資料_${currentDate}.xlsx`;
   XLSX.writeFile(wb, fileName);
-  showToast(`📥 已成功匯出全校 13 社團與缺席總表全部資料 Excel！`, 'success');
+  showToast(`📥 已成功匯出全校 12 社團與缺席總表全部資料 Excel！`, 'success');
 }
 
 /**
@@ -2139,7 +2172,7 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// 15. 全校缺席即時看板 (跨13社團監控)
+// 15. 全校缺席即時看板 (跨12社團監控)
 // ==========================================
 function renderGlobalAbsentDashboard() {
   if (!appData || !appData.clubs) return;
@@ -2179,7 +2212,7 @@ function renderGlobalAbsentDashboard() {
     if (totalGlobalAbsentStudents === 0) {
       clubsContainer.innerHTML = `
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-          <i class="fa-solid fa-circle-check text-emerald-400"></i> 今日全校 13 社團全員出席，零缺席！
+          <i class="fa-solid fa-circle-check text-emerald-400"></i> 今日全校 12 社團全員出席，零缺席！
         </span>
       `;
     } else {
@@ -2668,7 +2701,7 @@ function renderAbsenteeModalContent() {
         <tr>
           <td colspan="10" class="py-12 text-center text-emerald-600 bg-emerald-50/40">
             <i class="fa-solid fa-circle-check text-3xl mb-2 block"></i>
-            <span class="font-bold text-sm">🎉 太棒了！【${formatRocDate(targetDate)}】全校 13 個社團全員出席，零缺席！</span>
+            <span class="font-bold text-sm">🎉 太棒了！【${formatRocDate(targetDate)}】全校 12 個社團全員出席，零缺席！</span>
           </td>
         </tr>
       `;
@@ -2867,7 +2900,7 @@ function exportCurrentAbsenteeExcel() {
 
     const rows = [
       [`南投縣立南投國民中學 115學年度 第一學期 全校社團活動全期累計缺席總名冊`],
-      [`統計時間: ${new Date().toLocaleString()}  社團總數: 13 社  全期累計缺席人次: ${list.length} 次`],
+      [`統計時間: ${new Date().toLocaleString()}  社團總數: 12 社  全期累計缺席人次: ${list.length} 次`],
       ['項次', '活動日期', '社團名稱', '指導教師', '班級', '座號', '學生姓名', '性別', '缺席節次', '個人累計缺席次數', '違規/課堂備註']
     ];
 
@@ -3013,7 +3046,7 @@ function printCurrentAbsenteeList() {
       printTableBody.innerHTML = `
         <tr>
           <td colspan="8" style="padding: 24px; text-align: center; color: #16a34a; font-weight: bold;">
-            太棒了！本週全校 13 社團全員出席，零缺席！
+            太棒了！本週全校 12 社團全員出席，零缺席！
           </td>
         </tr>
       `;
@@ -3117,7 +3150,7 @@ function switchViewMode(mode) {
 function initDirectoryView() {
   const clubFilter = document.getElementById('dir-club-filter');
   if (clubFilter && appData && appData.clubs) {
-    clubFilter.innerHTML = '<option value="ALL">全部社團 (13 社)</option>' +
+    clubFilter.innerHTML = '<option value="ALL">全部社團 (12 社)</option>' +
       appData.clubs.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${c.studentCount}人)</option>`).join('');
   }
 
@@ -3498,7 +3531,7 @@ function printDirectoryList() {
   if (printClubEl) {
     printClubEl.innerHTML = `
       <div><strong>清冊類別：</strong>全校社員所屬社團總清冊</div>
-      <div><strong>社團總數：</strong>13 個社團</div>
+      <div><strong>社團總數：</strong>12 個社團</div>
       <div><strong>列印日期：</strong>${formatRocDate(currentDate)}</div>
       <div><strong>全校總人數：</strong>258 位學生</div>
     `;

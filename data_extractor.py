@@ -325,6 +325,16 @@ if orch_band_club:
         if s['name'] == '彭奕菲' and s['class'] in ['203', '803']:
             s['name'] = '彭翊菲'
 
+# 2026-12-03 社團整併：移除舊口琴社，將「國樂團(集訓/校隊)」改為「口琴社」(5位社員、鄭詠慧、靜思當教室)
+clubs = [c for c in clubs if c['id'] != 'harmonica']
+if orch_band_club:
+    orch_band_club['id'] = 'harmonica'
+    orch_band_club['name'] = '口琴社'
+    orch_band_club['teacher'] = '鄭詠慧'
+    orch_band_club['location'] = '靜思當教室'
+    orch_band_club['activeDates'] = tuesday_dates
+    print("  [12/03社團整併] 移除舊口琴社，將「國樂團(集訓/校隊)」改為「口琴社」（5位社員，教師：鄭詠慧，地點：靜思當教室）")
+
 # 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推，並排除 12/03 確認有上第 8 節之學生）
 wb_tutor = openpyxl.load_workbook('115投中一二年級輔導課名單.xlsx', data_only=True)
 ws_tutor = wb_tutor['一二年級總表']
