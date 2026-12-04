@@ -418,6 +418,21 @@ if os.path.exists(absent_xlsx_path):
             abs_synced += 1
     print(f"  [缺席名單同步] 已依年班座號姓名索引同步 {abs_synced} 筆缺席紀錄！")
 
+# 7. 個資隱私保護：將所有學生姓名的第二個字以 'O' 代替
+def mask_student_name(name):
+    name = str(name or '').strip()
+    if len(name) >= 2:
+        return name[0] + 'O' + name[2:]
+    return name
+
+for c in clubs:
+    for off in c.get('officers', []):
+        if off.get('name'):
+            off['name'] = mask_student_name(off['name'])
+    for s in c['students']:
+        s['name'] = mask_student_name(s['name'])
+print("  [隱私保護] 已將全校學生及幹部姓名第二個字遮罩為 'O'")
+
 output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',

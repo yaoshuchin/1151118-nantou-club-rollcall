@@ -11,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v9 整併社團（移除舊口琴社、將國樂團改為口琴社 5 人：鄭詠慧／靜思當教室），並保留所有出缺席紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v9';
+// 更新至 v10 落實學生姓名去識別化（第二個字以 'O' 代替），並相容遷移舊版快取保留出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v10';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -121,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v8, v7, v6, v5, v4, v3, v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v9 ~ v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v8')
+      saved = localStorage.getItem('nantou_clubs_database_115_v9')
+        || localStorage.getItem('nantou_clubs_database_115_v8')
         || localStorage.getItem('nantou_clubs_database_115_v7')
         || localStorage.getItem('nantou_clubs_database_115_v6')
         || localStorage.getItem('nantou_clubs_database_115_v5')
@@ -140,6 +141,7 @@ function loadData() {
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
+      applyPrivacyNameMask();
       saveData();
     } else if (typeof INITIAL_CLUBS_DATA !== 'undefined') {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
@@ -149,6 +151,7 @@ function loadData() {
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
+      applyPrivacyNameMask();
       saveData();
     } else {
       console.error('No initial data available');
@@ -163,6 +166,7 @@ function loadData() {
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
+      applyPrivacyNameMask();
     }
   }
 
@@ -376,13 +380,13 @@ function ensureGiftedAnnotations() {
   if (!appData || !appData.clubs) return;
 
   const giftedTargets = [
-    { name: '陳揚宗', classes: ['201', '801'] },
-    { name: '陳紅妘', classes: ['204', '804'] }
+    { names: ['陳揚宗', '陳O宗'], classes: ['201', '801'] },
+    { names: ['陳紅妘', '陳O妘'], classes: ['204', '804'] }
   ];
 
   appData.clubs.forEach(club => {
     club.students.forEach(student => {
-      const match = giftedTargets.find(g => g.name === student.name && g.classes.includes(student.class));
+      const match = giftedTargets.find(g => g.names.includes(student.name) && g.classes.includes(student.class));
       if (match) {
         student.isGifted = true;
         student.specialTag = '資優生(第7節免出席)';
@@ -429,7 +433,7 @@ function ensureNoPeriod8Annotations() {
         student.name = '彭翊菲';
       }
 
-      if (isGrade7or8 && noPeriod8Names.has(student.name)) {
+      if (isGrade7or8 && (noPeriod8Names.has(student.name) || student.noPeriod8)) {
         const wasMarked = Boolean(student.noPeriod8);
         student.noPeriod8 = true;
         student.specialTag = student.isGifted
@@ -573,6 +577,33 @@ function applyClubStructureUpdates_1203() {
       harm.location = '靜思當教室';
     }
   }
+}
+
+/**
+ * 個資隱私保護：將所有學生與幹部姓名的第二個字替換為 'O'
+ */
+function maskStudentName(name) {
+  const str = String(name || '').trim();
+  if (str.length >= 2) {
+    return str[0] + 'O' + str.slice(2);
+  }
+  return str;
+}
+
+function applyPrivacyNameMask() {
+  if (!appData || !appData.clubs) return;
+  appData.clubs.forEach(club => {
+    if (Array.isArray(club.officers)) {
+      club.officers.forEach(off => {
+        if (off && off.name) off.name = maskStudentName(off.name);
+      });
+    }
+    if (Array.isArray(club.students)) {
+      club.students.forEach(s => {
+        if (s && s.name) s.name = maskStudentName(s.name);
+      });
+    }
+  });
 }
 
 function saveData() {
