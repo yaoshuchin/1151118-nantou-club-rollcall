@@ -335,6 +335,25 @@ if orch_band_club:
     orch_band_club['activeDates'] = tuesday_dates
     print("  [12/03社團整併] 移除舊口琴社，將「國樂團(集訓/校隊)」改為「口琴社」（5位社員，教師：鄭詠慧，地點：靜思當教室）")
 
+# 2026-12-10 新增學生至魔術氣球社（序號 22：702班23號 吳O瑜 女）
+magic_club = next((c for c in clubs if c['id'] == 'magic'), None)
+if magic_club and not any(s['class'] == '702' and str(s['seat']) == '23' for s in magic_club['students']):
+    init_att = {d: {'p7': 'O', 'p8': 'O', 'note': ''} for d in tuesday_dates[:5]}
+    magic_club['students'].append({
+        'num': len(magic_club['students']) + 1,
+        'class': '702',
+        'seat': '23',
+        'name': '吳O瑜',
+        'gender': '女',
+        'role': '',
+        'isGifted': False,
+        'noPeriod8': False,
+        'specialTag': '',
+        'attendance': init_att
+    })
+    magic_club['studentCount'] = len(magic_club['students'])
+    print("  [12/10新增社員] 魔術氣球社新增序號 22：702班23號 吳O瑜 (女)")
+
 # 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推，並排除 12/03 確認有上第 8 節之學生）
 wb_tutor = openpyxl.load_workbook('115投中一二年級輔導課名單.xlsx', data_only=True)
 ws_tutor = wb_tutor['一二年級總表']
@@ -437,7 +456,7 @@ output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
     'semester': '第一學期',
-    'updatedAt': '2026-12-03',
+    'updatedAt': '2026-12-10',
     'tuesdayDates': tuesday_dates,
     'clubs': clubs
 }

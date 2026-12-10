@@ -2,7 +2,7 @@ const INITIAL_CLUBS_DATA = {
   "school": "南投縣立南投國民中學",
   "academicYear": "115學年度",
   "semester": "第一學期",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-10",
   "tuesdayDates": [
     "2026-10-06",
     "2026-10-13",
@@ -2339,7 +2339,7 @@ const INITIAL_CLUBS_DATA = {
       "fee": "500元/學期",
       "timeInfo": "週二第7-8節",
       "officers": [],
-      "studentCount": 21,
+      "studentCount": 22,
       "students": [
         {
           "num": 1,
@@ -3141,6 +3141,44 @@ const INITIAL_CLUBS_DATA = {
               "p7": "O",
               "p8": "O",
               "note": ""
+            }
+          }
+        },
+        {
+          "num": 22,
+          "class": "702",
+          "seat": "23",
+          "name": "吳O瑜",
+          "gender": "女",
+          "role": "",
+          "isGifted": false,
+          "noPeriod8": true,
+          "specialTag": "第8節未上(無輔導課)",
+          "attendance": {
+            "2026-10-06": {
+              "p7": "O",
+              "p8": "/",
+              "note": "未上第8節輔導課"
+            },
+            "2026-10-13": {
+              "p7": "O",
+              "p8": "/",
+              "note": "未上第8節輔導課"
+            },
+            "2026-10-20": {
+              "p7": "O",
+              "p8": "/",
+              "note": "未上第8節輔導課"
+            },
+            "2026-10-27": {
+              "p7": "O",
+              "p8": "/",
+              "note": "未上第8節輔導課"
+            },
+            "2026-11-03": {
+              "p7": "O",
+              "p8": "/",
+              "note": "未上第8節輔導課"
             }
           }
         }

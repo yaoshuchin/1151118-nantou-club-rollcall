@@ -1,7 +1,7 @@
 # 南投國中 115 學年度各社團點名線上系統專案交接報告 (handoff.md)
 
 - **專案名稱**：南投縣立南投國民中學 115 學年度 各社團點名管理線上系統
-- **更新時間**：2026-12-04
+- **更新時間**：2026-12-10
 - **線上網址**：[https://yaoshuchin.github.io/1151118-nantou-club-rollcall/](https://yaoshuchin.github.io/1151118-nantou-club-rollcall/)
 - **GitHub 儲存庫**：`yaoshuchin/1151118-nantou-club-rollcall`
 - **門禁管制密碼**：`nato`

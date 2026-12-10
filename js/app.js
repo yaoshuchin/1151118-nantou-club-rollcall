@@ -11,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v10 落實學生姓名去識別化（第二個字以 'O' 代替），並相容遷移舊版快取保留出缺席紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v10';
+// 更新至 v11 新增魔術氣球社序號22 (702班23號 吳O瑜)，並保留所有既有出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v11';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -121,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v9 ~ v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v10 ~ v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v9')
+      saved = localStorage.getItem('nantou_clubs_database_115_v10')
+        || localStorage.getItem('nantou_clubs_database_115_v9')
         || localStorage.getItem('nantou_clubs_database_115_v8')
         || localStorage.getItem('nantou_clubs_database_115_v7')
         || localStorage.getItem('nantou_clubs_database_115_v6')
@@ -138,6 +139,7 @@ function loadData() {
       removeTransferredStudents();
       applyClubTransferAndCorrections();
       applyClubStructureUpdates_1203();
+      applyStudentUpdates_1210();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -148,6 +150,7 @@ function loadData() {
       removeTransferredStudents();
       applyClubTransferAndCorrections();
       applyClubStructureUpdates_1203();
+      applyStudentUpdates_1210();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -163,6 +166,7 @@ function loadData() {
       removeTransferredStudents();
       applyClubTransferAndCorrections();
       applyClubStructureUpdates_1203();
+      applyStudentUpdates_1210();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -420,7 +424,7 @@ function ensureNoPeriod8Annotations() {
     '李丞閎', '李佳成', '李建智', '林以絜', '林彤諾', '林昱岑',
     '林祺勝', '林筠軒', '楊景蓉', '沈芳愉', '簡子茜', '簡宏宇', '簡荃蓁', '胡宜容',
     '莊予靖', '藍禹晴', '謝亦琁', '賴姿璇', '賴宥蓁', '陳姿羽', '陳永昕',
-    '陳玟陵', '陳語瞳', '高彩綾', '黃儷綸', '黃馨蒂'
+    '陳玟陵', '陳語瞳', '高彩綾', '黃儷綸', '黃馨蒂', '吳O瑜'
   ]);
 
   appData.clubs.forEach(club => {
@@ -576,6 +580,37 @@ function applyClubStructureUpdates_1203() {
       harm.teacher = '鄭詠慧';
       harm.location = '靜思當教室';
     }
+  }
+}
+
+/**
+ * 2026-12-10 新增社員：魔術氣球社 序號 22 (702班 23號 吳O瑜 女)
+ */
+function applyStudentUpdates_1210() {
+  if (!appData || !appData.clubs) return;
+  const magicClub = appData.clubs.find(c => c.id === 'magic');
+  if (!magicClub) return;
+
+  const exists = magicClub.students.some(s => s.class === '702' && String(s.seat) === '23');
+  if (!exists) {
+    const initAtt = {};
+    const baseDates = (appData.tuesdayDates || []).slice(0, 5);
+    baseDates.forEach(d => {
+      initAtt[d] = { p7: 'O', p8: '/', note: '未上第8節輔導課' };
+    });
+    magicClub.students.push({
+      num: magicClub.students.length + 1,
+      class: '702',
+      seat: '23',
+      name: '吳O瑜',
+      gender: '女',
+      role: '',
+      isGifted: false,
+      noPeriod8: true,
+      specialTag: '第8節未上(無輔導課)',
+      attendance: initAtt
+    });
+    magicClub.studentCount = magicClub.students.length;
   }
 }
 
