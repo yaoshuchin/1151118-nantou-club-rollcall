@@ -11,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v11 新增魔術氣球社序號22 (702班23號 吳O瑜)，並保留所有既有出缺席紀錄
-const STORAGE_KEY = 'nantou_clubs_database_115_v11';
+// 更新至 v12 轉社異動：704班 7,8,9號 (楊O羽、廖O璇、鄭O彣) 自舞蹈社轉至國樂社，完整保留缺席與第8節設定
+const STORAGE_KEY = 'nantou_clubs_database_115_v12';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -121,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v10 ~ v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v11 ~ v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v10')
+      saved = localStorage.getItem('nantou_clubs_database_115_v11')
+        || localStorage.getItem('nantou_clubs_database_115_v10')
         || localStorage.getItem('nantou_clubs_database_115_v9')
         || localStorage.getItem('nantou_clubs_database_115_v8')
         || localStorage.getItem('nantou_clubs_database_115_v7')
@@ -140,6 +141,7 @@ function loadData() {
       applyClubTransferAndCorrections();
       applyClubStructureUpdates_1203();
       applyStudentUpdates_1210();
+      applyStudentUpdates_1214();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -151,6 +153,7 @@ function loadData() {
       applyClubTransferAndCorrections();
       applyClubStructureUpdates_1203();
       applyStudentUpdates_1210();
+      applyStudentUpdates_1214();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -167,6 +170,7 @@ function loadData() {
       applyClubTransferAndCorrections();
       applyClubStructureUpdates_1203();
       applyStudentUpdates_1210();
+      applyStudentUpdates_1214();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -611,6 +615,53 @@ function applyStudentUpdates_1210() {
       attendance: initAtt
     });
     magicClub.studentCount = magicClub.students.length;
+  }
+}
+
+/**
+ * 2026-12-14 轉社異動：704班 7,8,9號 (楊O羽、廖O璇、鄭O彣) 由舞蹈社轉至國樂社，完整保留缺席與第8節設定
+ */
+function applyStudentUpdates_1214() {
+  if (!appData || !appData.clubs) return;
+  const danceClub = appData.clubs.find(c => c.id === 'dance');
+  const orchClub = appData.clubs.find(c => c.id === 'chinese_orch');
+  if (!danceClub || !orchClub) return;
+
+  const targetSeats = ['7', '8', '9'];
+  let changed = false;
+
+  targetSeats.forEach(seatStr => {
+    const idx = danceClub.students.findIndex(s =>
+      (s.class === '704' || s.class === '104') && String(s.seat) === seatStr
+    );
+    if (idx !== -1) {
+      const studentObj = danceClub.students.splice(idx, 1)[0];
+      const alreadyInOrch = orchClub.students.some(s =>
+        (s.class === '704' || s.class === '104') && String(s.seat) === seatStr
+      );
+      if (!alreadyInOrch) {
+        orchClub.students.push(studentObj);
+      }
+      changed = true;
+    }
+  });
+
+  if (changed) {
+    const sortFn = (a, b) => {
+      const parseKey = (s) => {
+        let cls = parseInt(s.class, 10) || 0;
+        let grade = cls >= 700 ? Math.floor(cls / 100) : (cls >= 100 ? Math.floor(cls / 100) + 6 : 7);
+        let classNum = cls % 100;
+        let seat = parseInt(s.seat, 10) || 0;
+        return grade * 10000 + classNum * 100 + seat;
+      };
+      return parseKey(a) - parseKey(b);
+    };
+    [danceClub, orchClub].forEach(c => {
+      c.students.sort(sortFn);
+      c.students.forEach((s, i) => { s.num = i + 1; });
+      c.studentCount = c.students.length;
+    });
   }
 }
 

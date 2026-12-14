@@ -354,6 +354,23 @@ if magic_club and not any(s['class'] == '702' and str(s['seat']) == '23' for s i
     magic_club['studentCount'] = len(magic_club['students'])
     print("  [12/10新增社員] 魔術氣球社新增序號 22：702班23號 吳O瑜 (女)")
 
+# 2026-12-14 轉社異動：704班 7/8/9號 (楊O羽、廖O璇、鄭O彣) 由舞蹈社轉至國樂社，保留所有設定與出缺席紀錄
+dance_club = next((c for c in clubs if c['id'] == 'dance'), None)
+if dance_club and orch_club:
+    moved_1214 = []
+    for target_seat in ['7', '8', '9']:
+        for idx, s in enumerate(dance_club['students']):
+            if s['class'] in ['704', '104'] and str(s['seat']) == target_seat:
+                moved_1214.append(dance_club['students'].pop(idx))
+                break
+    for s in moved_1214:
+        if not any(x['class'] == s['class'] and str(x['seat']) == str(s['seat']) for x in orch_club['students']):
+            orch_club['students'].append(s)
+    resort_club(dance_club)
+    resort_club(orch_club)
+    if moved_1214:
+        print(f"  [12/14轉社異動] 已將 {len(moved_1214)} 位學生（704班 7,8,9號）自舞蹈社轉移至國樂社並重新排序！")
+
 # 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推，並排除 12/03 確認有上第 8 節之學生）
 wb_tutor = openpyxl.load_workbook('115投中一二年級輔導課名單.xlsx', data_only=True)
 ws_tutor = wb_tutor['一二年級總表']
@@ -456,7 +473,7 @@ output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
     'semester': '第一學期',
-    'updatedAt': '2026-12-10',
+    'updatedAt': '2026-12-14',
     'tuesdayDates': tuesday_dates,
     'clubs': clubs
 }
