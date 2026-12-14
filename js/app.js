@@ -11,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v12 轉社異動：704班 7,8,9號 (楊O羽、廖O璇、鄭O彣) 自舞蹈社轉至國樂社，完整保留缺席與第8節設定
-const STORAGE_KEY = 'nantou_clubs_database_115_v12';
+// 更新至 v13 修復遮罩姓名比對造成重複新增 Bug，自動清理重複學生並確保舞蹈社(17)/國樂社(17)/匹克球社(28)名單完全正確
+const STORAGE_KEY = 'nantou_clubs_database_115_v13';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -121,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v11 ~ v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v12 ~ v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v11')
+      saved = localStorage.getItem('nantou_clubs_database_115_v12')
+        || localStorage.getItem('nantou_clubs_database_115_v11')
         || localStorage.getItem('nantou_clubs_database_115_v10')
         || localStorage.getItem('nantou_clubs_database_115_v9')
         || localStorage.getItem('nantou_clubs_database_115_v8')
@@ -146,6 +147,7 @@ function loadData() {
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
       applyPrivacyNameMask();
+      deduplicateAllClubs();
       saveData();
     } else if (typeof INITIAL_CLUBS_DATA !== 'undefined') {
       appData = JSON.parse(JSON.stringify(INITIAL_CLUBS_DATA));
@@ -158,6 +160,7 @@ function loadData() {
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
       applyPrivacyNameMask();
+      deduplicateAllClubs();
       saveData();
     } else {
       console.error('No initial data available');
@@ -175,6 +178,7 @@ function loadData() {
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
       applyPrivacyNameMask();
+      deduplicateAllClubs();
     }
   }
 
@@ -197,7 +201,7 @@ function removeTransferredStudents() {
   appData.clubs.forEach(club => {
     const initialLen = club.students.length;
     club.students = club.students.filter(s => {
-      const isTransferred = (s.name === '張芸瑄' && (s.class === '702' || s.class === '102') && String(s.seat) === '4');
+      const isTransferred = ((s.name === '張芸瑄' || s.name === '張O瑄') && (s.class === '702' || s.class === '102') && String(s.seat) === '4');
       return !isTransferred;
     });
 
@@ -239,19 +243,17 @@ function applyClubTransferAndCorrections() {
 
   if (progClub) {
     const idx = progClub.students.findIndex(s => 
-      (s.name === '陳意函' || s.name === '陳意涵' || s.name === '陳意蟬') && 
       (s.class === '704' || s.class === '104') && 
       String(s.seat) === '4'
     );
     if (idx !== -1) {
       targetStudent = progClub.students.splice(idx, 1)[0];
-      targetStudent.name = '陳意函';
+      targetStudent.name = '陳O函';
     }
   }
 
   if (orchClub) {
     const exists = orchClub.students.some(s => 
-      (s.name === '陳意函' || s.name === '陳意涵' || s.name === '陳意蟬') && 
       (s.class === '704' || s.class === '104') && 
       String(s.seat) === '4'
     );
@@ -263,7 +265,7 @@ function applyClubTransferAndCorrections() {
           num: 0,
           class: '704',
           seat: '4',
-          name: '陳意函',
+          name: '陳O函',
           gender: '女',
           role: '',
           isGifted: false,
@@ -314,8 +316,9 @@ function applyClubTransferAndCorrections() {
 
   const popStudent = (club, name, classes, seat) => {
     if (!club) return null;
+    const masked = name.length >= 2 ? name[0] + 'O' + name.slice(2) : name;
     const idx = club.students.findIndex(s =>
-      s.name === name &&
+      (s.name === name || s.name === masked) &&
       (!classes || classes.includes(s.class)) &&
       (seat === undefined || String(s.seat) === String(seat))
     );
@@ -331,7 +334,7 @@ function applyClubTransferAndCorrections() {
   if (pickleClub) {
     popStudent(pickleClub, '張俊帆', ['804', '204'], '19');
     linQisheng = popStudent(pickleClub, '林祺勝', ['805', '205'], '29');
-    const hasGao = pickleClub.students.some(s => s.name === '高彩綾' && (s.class === '802' || s.class === '202'));
+    const hasGao = pickleClub.students.some(s => (s.class === '802' || s.class === '202') && String(s.seat) === '26');
     if (!hasGao) {
       const initAtt = {};
       const baseDates = (appData.tuesdayDates || []).slice(0, 5);
@@ -340,7 +343,7 @@ function applyClubTransferAndCorrections() {
         num: 0,
         class: '802',
         seat: '26',
-        name: '高彩綾',
+        name: '高O綾',
         gender: '女',
         role: '',
         isGifted: false,
@@ -358,16 +361,17 @@ function applyClubTransferAndCorrections() {
   }
 
   if (tugClub) {
-    if (shenFangyu && !tugClub.students.some(s => s.name === '沈芳愉')) {
+    if (shenFangyu && !tugClub.students.some(s => (s.class === '803' || s.class === '203') && String(s.seat) === '29')) {
       tugClub.students.push(shenFangyu);
     }
-    if (linQisheng && !tugClub.students.some(s => s.name === '林祺勝')) {
+    if (linQisheng && !tugClub.students.some(s => (s.class === '805' || s.class === '205') && String(s.seat) === '29')) {
       tugClub.students.push(linQisheng);
     }
     resortClub(tugClub);
   }
 
-  if (harmClub) {
+  // 僅針對尚未整併為 12/03 新口琴社 (教師: 鄭詠慧) 前的舊口琴社執行 12/02 異動
+  if (harmClub && harmClub.teacher !== '鄭詠慧') {
     popStudent(harmClub, '張以寗', ['309', '909'], '7');
     harmClub.students.forEach(s => {
       if (s.name === '彭奕菲' && (s.class === '203' || s.class === '803') && String(s.seat) === '12') {
@@ -583,6 +587,27 @@ function applyClubStructureUpdates_1203() {
       harm.name = '口琴社';
       harm.teacher = '鄭詠慧';
       harm.location = '靜思當教室';
+      // 確保 309-7 張O寗 存在於 5 人新口琴社中
+      const hasZhang = harm.students.some(s => (s.class === '309' || s.class === '909') && String(s.seat) === '7');
+      if (!hasZhang) {
+        const initAtt = {};
+        (appData.tuesdayDates || []).slice(0, 5).forEach(d => { initAtt[d] = { p7: 'O', p8: 'O', note: '' }; });
+        harm.students.push({
+          num: 4,
+          class: '309',
+          seat: '7',
+          name: '張O寗',
+          gender: '女',
+          role: '',
+          isGifted: false,
+          noPeriod8: false,
+          specialTag: '',
+          attendance: initAtt
+        });
+        harm.students.sort((a, b) => (parseInt(a.class, 10) * 100 + parseInt(a.seat, 10)) - (parseInt(b.class, 10) * 100 + parseInt(b.seat, 10)));
+        harm.students.forEach((s, i) => { s.num = i + 1; });
+        harm.studentCount = harm.students.length;
+      }
     }
   }
 }
@@ -688,6 +713,40 @@ function applyPrivacyNameMask() {
       club.students.forEach(s => {
         if (s && s.name) s.name = maskStudentName(s.name);
       });
+    }
+  });
+}
+
+/**
+ * 清理因舊版姓名遮罩比對產生的重複學生紀錄（依班級+座號去重並保留既有出缺席最多之紀錄），再依序號重排
+ */
+function deduplicateAllClubs() {
+  if (!appData || !appData.clubs) return;
+  appData.clubs.forEach(club => {
+    if (!Array.isArray(club.students)) return;
+    const seen = new Map();
+    const deduped = [];
+    club.students.forEach(s => {
+      const cls = String(s.class || '').trim();
+      const seat = String(parseInt(s.seat, 10) || s.seat || '').trim();
+      const key = `${cls}_${seat}`;
+      if (!seen.has(key)) {
+        seen.set(key, deduped.length);
+        deduped.push(s);
+      } else {
+        // 若後者有較多點名紀錄，保留紀錄較完整者
+        const prevIdx = seen.get(key);
+        const prevAttCount = Object.keys(deduped[prevIdx].attendance || {}).length;
+        const currAttCount = Object.keys(s.attendance || {}).length;
+        if (currAttCount > prevAttCount) {
+          deduped[prevIdx] = s;
+        }
+      }
+    });
+    if (deduped.length !== club.students.length) {
+      club.students = deduped;
+      club.students.forEach((s, i) => { s.num = i + 1; });
+      club.studentCount = club.students.length;
     }
   });
 }
