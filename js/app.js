@@ -11,8 +11,8 @@
 // ==========================================
 const AUTH_KEY = 'nantou_club_auth_token_115';
 const PASSWORD_CORRECT = 'nato';
-// 更新至 v13 修復遮罩姓名比對造成重複新增 Bug，自動清理重複學生並確保舞蹈社(17)/國樂社(17)/匹克球社(28)名單完全正確
-const STORAGE_KEY = 'nantou_clubs_database_115_v13';
+// 更新至 v14 更正自媒體創意社 805班 陳O庭 座號由 29 改為 25（避免與拔河社 805-29 林O勝重號），並保留出缺席紀錄
+const STORAGE_KEY = 'nantou_clubs_database_115_v14';
 
 // 點名分類：主要為出席與缺席，資優生第7節為免出席，未上輔導課學生第8節為 '/' (斜線)
 const STATUS_CYCLE_NORMAL = ['O', 'X'];
@@ -121,9 +121,10 @@ function logout() {
 function loadData() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
-    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v12 ~ v2)
+    // 自動相容與平滑遷移舊版 LocalStorage 快取 (v13 ~ v2)
     if (!saved) {
-      saved = localStorage.getItem('nantou_clubs_database_115_v12')
+      saved = localStorage.getItem('nantou_clubs_database_115_v13')
+        || localStorage.getItem('nantou_clubs_database_115_v12')
         || localStorage.getItem('nantou_clubs_database_115_v11')
         || localStorage.getItem('nantou_clubs_database_115_v10')
         || localStorage.getItem('nantou_clubs_database_115_v9')
@@ -143,6 +144,7 @@ function loadData() {
       applyClubStructureUpdates_1203();
       applyStudentUpdates_1210();
       applyStudentUpdates_1214();
+      applyStudentUpdates_1216();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -156,6 +158,7 @@ function loadData() {
       applyClubStructureUpdates_1203();
       applyStudentUpdates_1210();
       applyStudentUpdates_1214();
+      applyStudentUpdates_1216();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -174,6 +177,7 @@ function loadData() {
       applyClubStructureUpdates_1203();
       applyStudentUpdates_1210();
       applyStudentUpdates_1214();
+      applyStudentUpdates_1216();
       ensureGiftedAnnotations();
       ensureNoPeriod8Annotations();
       syncInitialAbsences();
@@ -687,6 +691,37 @@ function applyStudentUpdates_1214() {
       c.students.forEach((s, i) => { s.num = i + 1; });
       c.studentCount = c.students.length;
     });
+  }
+}
+
+/**
+ * 2026-12-16 座號更正：自媒體創意社 805班 陳O庭 座號由 29 更正為 25 並重新排序
+ */
+function applyStudentUpdates_1216() {
+  if (!appData || !appData.clubs) return;
+  const mediaClub = appData.clubs.find(c => c.id === 'media');
+  if (!mediaClub) return;
+
+  const target = mediaClub.students.find(s =>
+    (s.class === '805' || s.class === '205') &&
+    String(s.seat) === '29' &&
+    (s.name === '陳O庭' || s.name === '陳樂庭')
+  );
+  if (target) {
+    target.seat = '25';
+    const sortFn = (a, b) => {
+      const parseKey = (s) => {
+        let cls = parseInt(s.class, 10) || 0;
+        let grade = cls >= 700 ? Math.floor(cls / 100) : (cls >= 100 ? Math.floor(cls / 100) + 6 : 7);
+        let classNum = cls % 100;
+        let seat = parseInt(s.seat, 10) || 0;
+        return grade * 10000 + classNum * 100 + seat;
+      };
+      return parseKey(a) - parseKey(b);
+    };
+    mediaClub.students.sort(sortFn);
+    mediaClub.students.forEach((s, i) => { s.num = i + 1; });
+    mediaClub.studentCount = mediaClub.students.length;
   }
 }
 

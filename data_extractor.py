@@ -371,6 +371,15 @@ if dance_club and orch_club:
     if moved_1214:
         print(f"  [12/14轉社異動] 已將 {len(moved_1214)} 位學生（704班 7,8,9號）自舞蹈社轉移至國樂社並重新排序！")
 
+# 2026-12-16 座號更正：自媒體創意社 805班 陳O庭 座號由 29 更正為 25
+if media_club:
+    for s in media_club['students']:
+        if s['class'] in ['805', '205'] and str(s['seat']) == '29' and s['name'] in ['陳樂庭', '陳O庭']:
+            s['seat'] = '25'
+            resort_club(media_club)
+            print("  [12/16座號更正] 自媒體創意社 805班 陳O庭 座號由 29 更正為 25 並重新排序！")
+            break
+
 # 5. 標記未上第 8 節輔導課之一二年級學生（依據 115投中一二年級輔導課名單.xlsx 反推，並排除 12/03 確認有上第 8 節之學生）
 wb_tutor = openpyxl.load_workbook('115投中一二年級輔導課名單.xlsx', data_only=True)
 ws_tutor = wb_tutor['一二年級總表']
@@ -473,7 +482,7 @@ output_data = {
     'school': '南投縣立南投國民中學',
     'academicYear': '115學年度',
     'semester': '第一學期',
-    'updatedAt': '2026-12-14',
+    'updatedAt': '2026-12-16',
     'tuesdayDates': tuesday_dates,
     'clubs': clubs
 }
